@@ -1,0 +1,29 @@
+2026-12-10 21:17:40.850 [main] INFO  Freerouting v1.9.0 (build-date: 2023-10-30)
+2026-12-10 21:17:41.001 [main] ERROR 
+No X11 DISPLAY variable was set,
+or no headful library support was found,
+but this program performed an operation which requires it.
+java.awt.HeadlessException: 
+No X11 DISPLAY variable was set,
+or no headful library support was found,
+but this program performed an operation which requires it.
+	at sun.awt.HeadlessToolkit.getScreenSize(HeadlessToolkit.java:186) ~[?:?]
+	at app.freerouting.gui.MainApplication.main(MainApplication.java:269) ~[freerouting.jar:unspecified]
+2026-12-10 21:17:41.012 [main] ERROR Exception in FRAnalytics.trackAnonymousAction: Cannot invoke "app.freerouting.management.SegmentClient.track(String, String, String, app.freerouting.management.segment.Properties)" because "app.freerouting.management.FRAnalytics.analytics" is null
+java.lang.NullPointerException: Cannot invoke "app.freerouting.management.SegmentClient.track(String, String, String, app.freerouting.management.segment.Properties)" because "app.freerouting.management.FRAnalytics.analytics" is null
+	at app.freerouting.management.FRAnalytics.trackAnonymousAction(FRAnalytics.java:139) [freerouting.jar:unspecified]
+	at app.freerouting.management.FRAnalytics.exceptionThrown(FRAnalytics.java:323) [freerouting.jar:unspecified]
+	at app.freerouting.gui.DefaultExceptionHandler.handleException(DefaultExceptionHandler.java:15) [freerouting.jar:unspecified]
+	at app.freerouting.gui.DefaultExceptionHandler.uncaughtException(DefaultExceptionHandler.java:29) [freerouting.jar:unspecified]
+	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:695) [?:?]
+	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:690) [?:?]
+	at java.lang.Thread.dispatchUncaughtException(Thread.java:2902) [?:?]
+2026-12-10 21:18:04.489 [main] INFO  Freerouting v1.9.0 (build-date: 2023-10-30)
+2026-12-10 21:18:04.524 [main] INFO  Settings were loaded from freerouting.json
+2026-12-10 21:18:05.542 [main] INFO  Opening 'carrier_board.dsn'...
+2026-12-10 21:18:09.590 [Thread-21] INFO  Starting auto-routing...
+2026-12-10 21:18:17.925 [Thread-21] WARN  There were only 18.00 changes in the last 20 passes, so it's very likely that autorouter can't improve the result much further. It is recommended to stop it and finish the board manually.
+2026-12-10 21:18:18.047 [Thread-21] INFO  Auto-routing was completed in 8.46 seconds.
+2026-12-10 21:18:18.148 [Thread-21] INFO  Starting route optimization on 1 thread...
+2026-12-10 21:18:28.636 [Thread-21] INFO  Route optimization was completed in 10.49 seconds.
+2026-12-10 21:18:28.648 [Thread-21] INFO  Saving 'carrier_board.ses'...
