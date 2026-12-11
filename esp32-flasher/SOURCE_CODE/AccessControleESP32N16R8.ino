@@ -31,7 +31,7 @@
 // ===============================================================
 // VERSION & PSRAM SUPPORT
 // ===============================================================
-#define FIRMWARE_VERSION "3.3.4"
+#define FIRMWARE_VERSION "3.4.0"
 
 // PSRAM Allocator for large JSON documents
 struct PSRAMAllocator {
@@ -73,6 +73,12 @@ struct PSRAMAllocator {
 #define READER1_BEEP        10
 #define READER2_LED         11
 #define READER2_BEEP        12
+
+// Fire loop sense from the carrier PCB: HIGH = fire loop open (alarm). The
+// carrier releases both doors in hardware; firmware only logs the event.
+// Configured INPUT_PULLDOWN so boards wired without the carrier read "no alarm".
+#define FIRE_SENSE_PIN      21
+#define FIRE_DEBOUNCE_MS    500
 
 // ✅ EMERGENCY MODE CONSTANTS - MUST BE DEFINED FIRST!
 #define EMERGENCY_NONE      0
@@ -212,6 +218,7 @@ struct BoardConfig {
 BoardConfig config;
 DoorConfig doors[2];
 std::vector<AccessLog> logQueue;
+volatile bool fireAlarmActive = false;   // debounced state of FIRE_SENSE_PIN
 
 // ===============================================================
 // DUAL-CORE: outbound network I/O runs on Core 0 so it never blocks the
@@ -635,14 +642,16 @@ void validatePins() {
         RELAY_DOOR1, RELAY_DOOR2, 
         REX_BUTTON_DOOR1, REX_BUTTON_DOOR2, 
         LED_STATUS, BEEPER,
-        READER1_LED, READER1_BEEP, 
-        READER2_LED, READER2_BEEP
+        READER1_LED, READER1_BEEP,
+        READER2_LED, READER2_BEEP,
+        FIRE_SENSE_PIN
     };
-    
+    const int usedCount = sizeof(usedPins) / sizeof(usedPins[0]);
+
     bool hasConflict = false;
-    
+
     for (int r = 0; r < 3; r++) {
-        for (int u = 0; u < 14; u++) {
+        for (int u = 0; u < usedCount; u++) {
             if (reservedPins[r] == usedPins[u]) {
                 addLiveLog("🚨 CRITICAL: Pin " + String(reservedPins[r]) + " is reserved for PSRAM!");
                 hasConflict = true;
@@ -1866,6 +1875,24 @@ void processAccessAttempt(int doorNumber, const String& credential, const String
     enqueueAccessLog(log);
 }
 
+// One log entry per door: the carrier releases both doors on a fire alarm.
+void logFireEvent(bool active) {
+    addLiveLog(active ? "🔥 FIRE ALARM - fire loop open, both doors released by carrier board"
+                      : "✅ Fire alarm cleared - fire loop closed again");
+    for (int d = 1; d <= 2; d++) {
+        AccessLog log;
+        log.timestamp = getTimestamp();
+        log.doorNumber = d;
+        log.userName = "FIRE ALARM";
+        log.credential = "";
+        log.credentialType = "fire_alarm";
+        log.granted = active;
+        log.reason = active ? "Fire alarm triggered - door released"
+                            : "Fire alarm cleared - normal operation";
+        enqueueAccessLog(log);
+    }
+}
+
 // ===============================================================
 // WIEGAND PROCESSING (WITH RAW DATA LOGGING)
 // ===============================================================
@@ -2253,6 +2280,7 @@ void setupWebInterface() {
                                String((upSec % 3600) / 60) + "m " + String(upSec % 60) + "s";
             html += "<tr><td><b>Uptime:</b></td><td>" + uptimeStr + "</td></tr>";
             html += "<tr><td><b>Last Reset Reason:</b></td><td><b>" + resetReasonString() + "</b></td></tr>";
+            html += "<tr><td><b>Fire Loop:</b></td><td><b>" + String(fireAlarmActive ? "🔥 ALARM - doors released" : "OK") + "</b></td></tr>";
         }
         html += "<tr><td><b>Firmware:</b></td><td>v" + String(FIRMWARE_VERSION) + "</td></tr>";
         html += "</table>";
@@ -3296,7 +3324,9 @@ WiFi.mode(WIFI_STA);
     digitalWrite(doors[1].relayPin, LOW);
     digitalWrite(doors[1].readerLedPin, LOW); // ✅ NEW
     digitalWrite(doors[1].readerBeepPin, LOW);// ✅ NEW
-    
+
+    pinMode(FIRE_SENSE_PIN, INPUT_PULLDOWN);
+
     door1Wiegand = &doors[0].wiegand;
     door2Wiegand = &doors[1].wiegand;
 
@@ -3506,6 +3536,18 @@ void loop() {
             addLiveLog("🚪 REX button pressed - Door " + String(r + 1));
             unlockDoor(r + 1);
         }
+    }
+
+    // Fire loop sense - report state changes once stable for FIRE_DEBOUNCE_MS
+    static bool fireRaw = false;
+    static unsigned long fireRawSince = 0;
+    bool fireNow = digitalRead(FIRE_SENSE_PIN) == HIGH;
+    if (fireNow != fireRaw) {
+        fireRaw = fireNow;
+        fireRawSince = now;
+    } else if (fireRaw != fireAlarmActive && now - fireRawSince >= FIRE_DEBOUNCE_MS) {
+        fireAlarmActive = fireRaw;
+        logFireEvent(fireAlarmActive);
     }
 
     // ----- Slow loop detection -----

@@ -3242,8 +3242,13 @@ def receive_access_log():
         user_name_received = data.get('user_name', 'Unknown')
         credential_type_received = data.get('credential_type', '')
 
+        if credential_type_received == 'fire_alarm':
+            state = 'TRIGGERED' if data.get('access_granted') else 'CLEARED'
+            logger.warning(f"  🔥 FIRE ALARM {state} on {data.get('board_name')} / {data.get('door_name')}")
+            user_id = None
+
         # ✅ FIX: Check if it's a temp code (by credential_type OR by name prefix)
-        if credential_type_received == 'temp_code' or (user_name_received and (user_name_received.startswith('🎫') or user_name_received.startswith('Temp'))):
+        elif credential_type_received == 'temp_code' or (user_name_received and (user_name_received.startswith('🎫') or user_name_received.startswith('Temp'))):
             # It's a temp code - just use the name as-is, no user lookup needed
             logger.info(f"  🎫 Temp code access: {user_name_received}")
             user_id = None  # Temp codes don't have user IDs

@@ -91,6 +91,8 @@ def main():
         fp.Reference().SetTextSize(pcbnew.VECTOR2I(int(mm(0.7)), int(mm(0.7))))
         fp.Reference().SetTextThickness(int(mm(0.11)))
         fp.Value().SetVisible(False)
+        if ref.startswith('J') or (ref.startswith('H') and ref[1:].isdigit()):
+            fp.Reference().SetVisible(False)   # terminal labels speak for themselves
     if fail:
         sys.exit('aborting: netlist/footprint errors')
 
@@ -106,13 +108,17 @@ def main():
         board.Add(seg)
 
     # ---- silkscreen labels
-    for text, x, y, size in SILK:
+    just = {'left': pcbnew.GR_TEXT_H_ALIGN_LEFT,
+            'right': pcbnew.GR_TEXT_H_ALIGN_RIGHT,
+            'center': pcbnew.GR_TEXT_H_ALIGN_CENTER}
+    for text, x, y, size, justify in SILK:
         t = pcbnew.PCB_TEXT(board)
         t.SetText(text)
         t.SetPosition(V(x, y))
         t.SetLayer(pcbnew.F_SilkS)
         t.SetTextSize(pcbnew.VECTOR2I(int(mm(size)), int(mm(size))))
-        t.SetTextThickness(int(mm(size * 0.15)))
+        t.SetTextThickness(int(mm(max(0.15, size * 0.16))))
+        t.SetHorizJustify(just[justify])
         board.Add(t)
 
     # ---- antenna keep-out (no copper/tracks/vias under WROOM antenna)

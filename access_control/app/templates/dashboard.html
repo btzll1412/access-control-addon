@@ -1941,6 +1941,7 @@
                     <option value="temp_code">Temp Code</option>
                     <option value="manual">Manual</option>
                     <option value="emergency">Emergency</option>
+                    <option value="fire_alarm">Fire Alarm</option>
                 </select>
             </div>
 
@@ -5996,6 +5997,26 @@ async function saveDoorSettings(event) {
                             `;
                         }
                         shownCount++;
+
+                        if (log.credential_type === 'fire_alarm') {
+                            const triggered = !!log.access_granted;
+                            return `
+                                <tr style="background: ${triggered ? '#fee2e2' : '#ecfdf5'};">
+                                    <td style="white-space: nowrap;">${log.timestamp}</td>
+                                    <td>${log.board_name || 'N/A'}</td>
+                                    <td>${log.door_name || 'N/A'}</td>
+                                    <td colspan="2"><strong style="color: ${triggered ? '#b91c1c' : '#047857'};">
+                                        ${triggered ? '🔥 FIRE ALARM TRIGGERED' : '✅ FIRE ALARM CLEARED'}
+                                    </strong></td>
+                                    <td style="text-align: center;">
+                                        <span class="badge ${triggered ? 'badge-danger' : 'badge-success'}">
+                                            ${triggered ? 'Door released' : 'Normal'}
+                                        </span>
+                                    </td>
+                                    <td>${log.reason || ''}</td>
+                                </tr>
+                            `;
+                        }
 
                         // Check if it's a temp code
                         const isTempCode = log.temp_code_id || log.credential_type === 'temp_code';

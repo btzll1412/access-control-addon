@@ -3,8 +3,8 @@
 import re, sys
 
 DSN = 'build/carrier_board.dsn'
-PWR = ['+12VP', '+12VF', '+5V', 'SW', 'VIN', 'GND', 'FOUT_COM', 'FOUT_NO', 'FOUT_NC']
-LOCK = ['+12VLK', 'LK1_NO', 'LK1_NC', 'LK2_NO', 'LK2_NC', 'FIREB', 'FIRENO']
+PWR = ['+12VP', '+12VF', '+5V', 'SW', 'VIN', 'GND', 'RDR1_12V', 'RDR2_12V', 'FOUT_COM', 'FOUT_NO', 'FOUT_NC']
+LOCK = ['LKPWR1', 'LKPWR2', 'K1_COM', 'K2_COM', 'LK1_NO', 'LK1_NC', 'LK2_NO', 'LK2_NC', 'LK1_DRET', 'LK2_DRET']
 
 txt = open(DSN).read()
 
