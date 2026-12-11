@@ -1,1 +1,3 @@
 hardware/carrier_board/build/logs/
+__pycache__/
+*.pyc
