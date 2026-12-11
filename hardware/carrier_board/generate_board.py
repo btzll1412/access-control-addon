@@ -40,12 +40,21 @@ def main():
     ds.m_HoleToHoleMin = int(mm(0.25))
     ds.m_CopperEdgeClearance = int(mm(0.4))
 
-    # ---- nets
+    # ---- nets (+ connectivity sanity: every net must join >= 2 pins)
     netnames = set()
-    for _, _, _, _, _, _, pads in COMPONENTS:
-        for n in pads.values():
+    usage = {}
+    for ref, _, _, _, _, _, pads in COMPONENTS:
+        for p, n in pads.items():
             if n:
                 netnames.add(n)
+                usage.setdefault(n, []).append(f'{ref}.{p}')
+    single = {n: u for n, u in usage.items() if len(u) < 2}
+    if single:
+        print('=== NETS WITH ONLY ONE PIN (unconnected signal!) ===')
+        for n, u in sorted(single.items()):
+            print(f'  {n}: {u}')
+        sys.exit('aborting: dangling nets')
+    print(f'netlist: {len(netnames)} nets, all connect 2+ pins')
     nets = {}
     for name in sorted(netnames):
         ni = pcbnew.NETINFO_ITEM(board, name)

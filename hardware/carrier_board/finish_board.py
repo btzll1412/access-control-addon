@@ -7,6 +7,9 @@ import sys
 
 import pcbnew
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from netlist import BOARD_W, BOARD_H
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, 'build')
 PCB = os.path.join(BUILD, 'carrier_board.kicad_pcb')
@@ -127,7 +130,7 @@ def main():
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
         ol = z.Outline()
         ol.NewOutline()
-        for px, py in [(0.5, 0.5), (159.5, 0.5), (159.5, 99.5), (0.5, 99.5)]:
+        for px, py in [(0.5, 0.5), (BOARD_W - 0.5, 0.5), (BOARD_W - 0.5, BOARD_H - 0.5), (0.5, BOARD_H - 0.5)]:
             ol.Append(int(mm(px)), int(mm(py)))
         board.Add(z)
 
