@@ -167,8 +167,8 @@ add('R5', 'R603', '10k', 85.5, 42.5, 0, {'1': '+3V3', '2': 'FIRE_O'})
 add('JP1', 'HDR3', 'LOCK PWR SRC', 84.5, 47.0, 90,
     {'1': '+12VF', '2': '+12VLK', '3': 'FIRENO'})
 silk('LOCK PWR 1=BYP 3=FIRE', 88.0, 51.0, 0.7)
-add('LED4', 'LED603', 'grn LOCKPWR', 96.0, 44.0, 0, {'2': '+12VLK', '1': 'LED4K'})
-add('R6', 'R603', '4.7k', 96.0, 47.0, 0, {'1': 'LED4K', '2': 'GND'})
+add('LED4', 'LED603', 'grn LOCKPWR', 96.5, 44.0, 0, {'2': '+12VLK', '1': 'LED4K'})
+add('R6', 'R603', '4.7k', 93.0, 44.0, 180, {'1': 'LED4K', '2': 'GND'})
 
 # ============================================================= spare header
 add('J_SP', 'HDR6', 'SPARE', 62.0, 49.0, 90,
@@ -220,6 +220,8 @@ def door(d):
     def X(off):
         return xe + sx * off
 
+    r0 = 0 if left else 180   # 2-pin parts: true mirror on the right side
+
     # DIP parts: left uses rot 270 (body spans down, toward -x of ref);
     # right uses rot 90 shifted down one row-spacing so the body occupies the
     # same y range, mirrored in x.
@@ -254,16 +256,16 @@ def door(d):
         net = f'{D}{ch}'
         row = ROW_W[j]
         idx = f'{d}{j}'
-        add(f'TVS_W{idx}', 'SMA', 'SMAJ15A', X(0), row, 0, {'1': f'{net}_T', '2': 'GND'})
-        add(f'C_W{idx}', 'C603', '1nF', X(6), row, 0, {'1': f'{net}_T', '2': 'GND'})
-        add(f'R_WS{idx}', 'R805', '100R', X(11), row, 0, {'1': f'{net}_T', '2': f'{net}_K'})
-        add(f'D_W{idx}', 'SOD123', '1N4148W', X(17), row, 0,
+        add(f'TVS_W{idx}', 'SMA', 'SMAJ15A', X(0), row, r0, {'1': f'{net}_T', '2': 'GND'})
+        add(f'C_W{idx}', 'C603', '1nF', X(6), row, r0, {'1': f'{net}_T', '2': 'GND'})
+        add(f'R_WS{idx}', 'R805', '100R', X(11), row, r0, {'1': f'{net}_T', '2': f'{net}_K'})
+        add(f'D_W{idx}', 'SOD123', '1N4148W', X(17), row, r0,
             {'1': f'{net}_A', '2': f'{net}_K'})
         dip(f'U_W{idx}', 'DIP6', 'H11L1', 26.5, row,
             {'1': f'{net}_A', '2': f'{net}_K', '4': f'{net}_O', '5': 'GND', '6': '+3V3'})
-        add(f'R_WA{idx}', 'R805', '2k', X(31.5), row, 0, {'1': '+12VP', '2': f'{net}_A'})
-        add(f'R_WP{idx}', 'R603', '4.7k', X(37), row, 0, {'1': '+3V3', '2': f'{net}_O'})
-        add(f'C_WB{idx}', 'C603', '100nF', X(42), row, 0, {'1': '+3V3', '2': 'GND'})
+        add(f'R_WA{idx}', 'R805', '2k', X(31.5), row, r0, {'1': '+12VP', '2': f'{net}_A'})
+        add(f'R_WP{idx}', 'R603', '4.7k', X(37), row, r0, {'1': '+3V3', '2': f'{net}_O'})
+        add(f'C_WB{idx}', 'C603', '100nF', X(42), row, r0, {'1': '+3V3', '2': 'GND'})
     # firmware GPIO nets come straight off the opto output nets
     # (W_DxDy is what the DevKit pin is called; join it to the opto output)
 
@@ -272,42 +274,42 @@ def door(d):
                                       (f'R{d}BEEP_G', f'R{d}BEEP_C'))):
         q = f'Q_R{d}{j}'
         base = 0.0 if j == 0 else 18.0
-        add(f'R_{q}B', 'R603', '1k', X(base), ROW_DRV, 0, {'1': gnet, '2': f'{q}_B'})
-        add(f'R_{q}P', 'R603', '10k', X(base), ROW_DRV + 3.0, 0, {'1': f'{q}_B', '2': 'GND'})
+        add(f'R_{q}B', 'R603', '1k', X(base), ROW_DRV, r0, {'1': gnet, '2': f'{q}_B'})
+        add(f'R_{q}P', 'R603', '10k', X(base), ROW_DRV + 3.0, r0, {'1': f'{q}_B', '2': 'GND'})
         add(q, 'SOT23', 'S8050', X(base + 4.5), ROW_DRV + 1.5, 0,
             {'1': f'{q}_B', '2': 'GND', '3': onet})
-        add(f'TVS_{q}', 'SMA', 'SMAJ15A', X(base + 10.5), ROW_DRV + 1.5, 0,
+        add(f'TVS_{q}', 'SMA', 'SMAJ15A', X(base + 10.5), ROW_DRV + 1.5, r0,
             {'1': onet, '2': 'GND'})
 
     # ---------------- lock relay + driver + on-board lock flyback diodes
     k = f'K{d}'
     add(k, 'RLY', 'SRD-12VDC-SL-C', X(0), ROW_RLY, 0 if left else 180,
         {'1': '+12VLK', '2': '+12VP', '5': f'{k}_C', '3': f'LK{d}_NO', '4': f'LK{d}_NC'})
-    add(f'R_{k}B', 'R603', '1k', X(24), ROW_RLY - 4.0, 0, {'1': f'RLY{d}_G', '2': f'{k}_B'})
-    add(f'R_{k}P', 'R603', '10k', X(24), ROW_RLY - 1.0, 0, {'1': f'{k}_B', '2': 'GND'})
+    add(f'R_{k}B', 'R603', '1k', X(24), ROW_RLY - 4.0, r0, {'1': f'RLY{d}_G', '2': f'{k}_B'})
+    add(f'R_{k}P', 'R603', '10k', X(24), ROW_RLY - 1.0, r0, {'1': f'{k}_B', '2': 'GND'})
     add(f'Q_{k}', 'SOT23', 'S8050', X(29), ROW_RLY - 2.5, 0,
         {'1': f'{k}_B', '2': 'GND', '3': f'{k}_C'})
-    add(f'D_{k}', 'SOD123', '1N4148W', X(29), ROW_RLY + 1.5, 0,
+    add(f'D_{k}', 'SOD123', '1N4148W', X(29), ROW_RLY + 1.5, r0,
         {'1': '+12VP', '2': f'{k}_C'})
-    add(f'LED_{k}', 'LED603', f'red LOCK{d}', X(35), ROW_RLY - 4.0, 0,
+    add(f'LED_{k}', 'LED603', f'red LOCK{d}', X(35), ROW_RLY - 4.0, r0,
         {'2': '+12VP', '1': f'LED_{k}K'})
-    add(f'R_{k}L', 'R603', '4.7k', X(35), ROW_RLY - 1.0, 0,
+    add(f'R_{k}L', 'R603', '4.7k', X(35), ROW_RLY - 1.0, r0,
         {'1': f'LED_{k}K', '2': f'{k}_C'})
-    add(f'D_LK{d}A', 'SMA', 'M7', X(25), ROW_FLY, 0, {'1': f'LK{d}_NO', '2': 'GND'})
-    add(f'D_LK{d}B', 'SMA', 'M7', X(33), ROW_FLY, 0, {'1': f'LK{d}_NC', '2': 'GND'})
+    add(f'D_LK{d}A', 'SMA', 'M7', X(25), ROW_FLY, r0, {'1': f'LK{d}_NO', '2': 'GND'})
+    add(f'D_LK{d}B', 'SMA', 'M7', X(33), ROW_FLY, r0, {'1': f'LK{d}_NC', '2': 'GND'})
 
     # ---------------- REX + door contact (LTV-817 isolated 12 V loops)
     for name, row, onet in ((f'REX{d}', ROW_REX, f'REX{d}_O'),
                             (f'DOOR{d}', ROW_DOOR, f'DR{d}_O')):
-        add(f'TVS_{name}', 'SMA', 'SMAJ15A', X(0), row, 0, {'1': f'{name}_T', '2': 'GND'})
-        add(f'C_{name}', 'C603', '100nF', X(5.5), row, 0,
+        add(f'TVS_{name}', 'SMA', 'SMAJ15A', X(0), row, r0, {'1': f'{name}_T', '2': 'GND'})
+        add(f'C_{name}', 'C603', '100nF', X(5.5), row, r0,
             {'1': f'{name}_A', '2': f'{name}_T'})
-        add(f'D_{name}', 'SOD123', '1N4148W', X(10.5), row, 0,
+        add(f'D_{name}', 'SOD123', '1N4148W', X(10.5), row, r0,
             {'1': f'{name}_A', '2': f'{name}_T'})
-        add(f'R_{name}', 'R805', '2.2k', X(16), row, 0, {'1': '+12VP', '2': f'{name}_A'})
+        add(f'R_{name}', 'R805', '2.2k', X(16), row, r0, {'1': '+12VP', '2': f'{name}_A'})
         dip(f'U_{name}', 'DIP4', 'LTV-817', 26.5, row,
             {'1': f'{name}_A', '2': f'{name}_T', '3': 'GND', '4': onet})
-        add(f'RP_{name}', 'R603', '10k', X(31), row, 0, {'1': '+3V3', '2': onet})
+        add(f'RP_{name}', 'R603', '10k', X(31), row, r0, {'1': '+3V3', '2': onet})
 
 
 door(1)
