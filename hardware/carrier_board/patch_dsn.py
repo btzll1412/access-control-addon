@@ -3,7 +3,7 @@
 import re, sys
 
 DSN = 'build/carrier_board.dsn'
-PWR = ['+12VP', '+12VF', '+5V', 'SW', 'VIN', 'GND', 'RDR1_12V', 'RDR2_12V', 'FOUT_COM', 'FOUT_NO', 'FOUT_NC']
+PWR = ['+12VF', '+5V', 'SW', 'VIN_A', 'VIN_B', 'VINF_A', 'VINF_B', 'RDR1_12V', 'RDR2_12V', 'FOUT_COM', 'FOUT_NO', 'FOUT_NC']
 LOCK = ['LKPWR1', 'LKPWR2', 'K1_COM', 'K2_COM', 'LK1_NO', 'LK1_NC', 'LK2_NO', 'LK2_NC', 'LK1_DRET', 'LK2_DRET']
 
 txt = open(DSN).read()
@@ -15,9 +15,9 @@ txt = txt.replace("""    (rule
       (clearance 200.1 (type default_smd))
       (clearance 50 (type smd_smd))
     )""", """    (rule
-      (width 300)
-      (clearance 200.1)
-      (clearance 200.1 (type default_smd))
+      (width 250)
+      (clearance 150)
+      (clearance 150 (type default_smd))
       (clearance 100 (type smd_smd))
     )""")
 
@@ -35,6 +35,11 @@ for n in keep:
 newlist += line
 block_default = f'(class kicad_default "" {newlist.strip()}\n      (circuit'
 txt = txt[:m.start()] + block_default + txt[m.end():]
+# the default class carries its own rule; match the structure rule (fine-pitch safe)
+j0 = txt.index('(class kicad_default')
+r0 = txt.index('(rule', j0)
+r1 = txt.index(')\n      )', r0)
+txt = txt[:r0] + '(rule\n        (width 250)\n        (clearance 150' + txt[r1:]
 
 extra = f'''    (class pwr {' '.join(PWR)}
       (circuit
@@ -79,4 +84,4 @@ while True:
 txt = txt[:k+1] + '\n' + extra.rstrip('\n') + txt[k+1:]
 
 open(DSN, 'w').write(txt)
-print('DSN patched: default 300um, pwr 1000um, lock 2000um')
+print('DSN patched: default 250um/150um, pwr 1000um, lock 2000um')
