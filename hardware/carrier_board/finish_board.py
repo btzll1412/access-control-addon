@@ -115,6 +115,10 @@ def import_ses(board):
 
 def main():
     board = pcbnew.LoadBoard(PCB)
+    # match the routing rules (patch_dsn.py): 0.25 mm tracks, 0.15 mm clearance
+    nc = board.GetDesignSettings().m_NetSettings.m_DefaultNetClass
+    nc.SetClearance(int(mm(0.15)))
+    nc.SetTrackWidth(int(mm(0.25)))
     import_ses(board)
 
     gnd = board.FindNet('GND')

@@ -219,7 +219,7 @@ add('F_FL', 'F1812', 'PTC 0.2A', 114.0, 21.0, 90, {'1': '+12VF', '2': 'FIRE_12V'
 silk('LOOP', 112.92, 10.6)
 silk('LOOP', 118.0, 10.6)
 silk('FIRE IN (N.C.)', 115.5, 12.4, 0.9)
-silk('NO PANEL: FIT LINK', 115.5, 14.0, 0.9)
+silk('NO PANEL: FIT LINK', 111.2, 14.0, 0.8, 'left')
 edge_terminal('J5', 'FIRE OUT', 'T', 129.84, ['FOUT_COM', 'FOUT_NO', 'FOUT_NC'])
 silk('COM', 129.84, 10.6)
 silk('NO', 134.92, 10.6)

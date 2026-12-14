@@ -27,12 +27,12 @@
             76570 -85640))
     (keepout "" (polygon B.Cu 0  76570 -85640  95430 -85640  95430 -100140  76570 -100140
             76570 -85640))
-    (via "Via[0-1]_600:300_um" "Via[0-1]_900:450_um")
+    (via "Via[0-1]_600:300_um")
     (rule
-      (width 250)
-      (clearance 150)
-      (clearance 150 (type default_smd))
-      (clearance 100 (type smd_smd))
+      (width 200)
+      (clearance 200.1)
+      (clearance 200.1 (type default_smd))
+      (clearance 50 (type smd_smd))
     )
   )
   (placement
@@ -1838,11 +1838,6 @@
       (shape (rect B.Cu -850 -850 850 850))
       (attach off)
     )
-        (padstack "Via[0-1]_900:450_um"
-      (shape (circle F.Cu 900))
-      (shape (circle B.Cu 900))
-      (attach off)
-    )
     (padstack "Via[0-1]_600:300_um"
       (shape (circle F.Cu 600))
       (shape (circle B.Cu 600))
@@ -2268,42 +2263,26 @@
     (net VIN_B
       (pins J_DCB-1 J_PB-2 F_INB-1)
     )
-    (class kicad_default "" +3V3 +3V3A +3V3E BZ_C BZ_G D1D0_A D1D0_K D1D0_O D1D0_T D1D1_A D1D1_K 
-      D1D1_O D1D1_T D2D0_A D2D0_K D2D0_O D2D0_T D2D1_A D2D1_K D2D1_O D2D1_T 
-      DOOR1_A DOOR1_T DOOR2_A DOOR2_T DR1_O DR2_O ETH_1V2 ETH_ACT ETH_CS 
-      ETH_EXRES ETH_INT ETH_LINK ETH_MISO ETH_MOSI ETH_RST ETH_RXN ETH_RXN_C 
-      ETH_RXP ETH_RXP_C ETH_SCK ETH_SHIELD ETH_TOCAP ETH_TXN ETH_TXP ETH_XI 
-      ETH_XO ETH_XOC FD1 FD2 FIREB FIRE_12V FIRE_A FIRE_DRV FIRE_O GND IDA_A 
-      IDA_B IDG_A IDG_B IDK_A IDK_B IDV_A IDV_B J_LEDG_K J_LEDY_K J_RCT 
-      J_RDN J_RDP J_TCT J_TDN J_TDP K1_B K1_C K2_B K2_C LED1K LED2K LED3K 
-      LED_FK LED_K1K LED_K2K Q7_B QF_B Q_R10_B Q_R10_C Q_R11_B Q_R11_C 
-      Q_R20_B Q_R20_C Q_R21_B Q_R21_C R1BEEP_C R1BEEP_G R1LED_C R1LED_G 
-      R2BEEP_C R2BEEP_G R2LED_C R2LED_G REX1_A REX1_O REX1_T REX2_A REX2_O 
-      REX2_T RLY1_G RLY2_G SP47 SP48
+    (class kicad_default "" +12VF +3V3 +3V3A +3V3E +5V BZ_C BZ_G D1D0_A D1D0_K
+      D1D0_O D1D0_T D1D1_A D1D1_K D1D1_O D1D1_T D2D0_A D2D0_K D2D0_O D2D0_T
+      D2D1_A D2D1_K D2D1_O D2D1_T DOOR1_A DOOR1_T DOOR2_A DOOR2_T DR1_O DR2_O
+      ETH_1V2 ETH_ACT ETH_CS ETH_EXRES ETH_INT ETH_LINK ETH_MISO ETH_MOSI
+      ETH_RST ETH_RXN ETH_RXN_C ETH_RXP ETH_RXP_C ETH_SCK ETH_SHIELD ETH_TOCAP
+      ETH_TXN ETH_TXP ETH_XI ETH_XO ETH_XOC FD1 FD2 FIREB FIRE_12V FIRE_A
+      FIRE_DRV FIRE_O FOUT_COM FOUT_NC FOUT_NO GND IDA_A IDA_B IDG_A IDG_B
+      IDK_A IDK_B IDV_A IDV_B J_LEDG_K J_LEDY_K J_RCT J_RDN J_RDP J_TCT J_TDN
+      J_TDP K1_B K1_C K1_COM K2_B K2_C K2_COM LED1K LED2K LED3K LED_FK LED_K1K
+      LED_K2K LK1_DRET LK1_NC LK1_NO LK2_DRET LK2_NC LK2_NO LKPWR1 LKPWR2
+      Q7_B QF_B Q_R10_B Q_R10_C Q_R11_B Q_R11_C Q_R20_B Q_R20_C Q_R21_B Q_R21_C
+      R1BEEP_C R1BEEP_G R1LED_C R1LED_G R2BEEP_C R2BEEP_G R2LED_C R2LED_G
+      RDR1_12V RDR2_12V REX1_A REX1_O REX1_T REX2_A REX2_O REX2_T RLY1_G RLY2_G
+      SP47 SP48 SW VINF_A VINF_B VIN_A VIN_B
       (circuit
         (use_via Via[0-1]_600:300_um)
       )
       (rule
-        (width 250)
-        (clearance 150)
-      )
-    )
-    (class pwr +12VF +5V SW VIN_A VIN_B VINF_A VINF_B RDR1_12V RDR2_12V FOUT_COM FOUT_NO FOUT_NC
-      (circuit
-        (use_via Via[0-1]_900:450_um)
-      )
-      (rule
-        (width 1000)
-        (clearance 250)
-      )
-    )
-    (class lock LKPWR1 LKPWR2 K1_COM K2_COM LK1_NO LK1_NC LK2_NO LK2_NC LK1_DRET LK2_DRET
-      (circuit
-        (use_via Via[0-1]_900:450_um)
-      )
-      (rule
-        (width 2000)
-        (clearance 300)
+        (width 200)
+        (clearance 200.1)
       )
     )
   )
