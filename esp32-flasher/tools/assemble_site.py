@@ -48,6 +48,17 @@ def main(out_dir, site_dir):
     manifest['version'] = version
     manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
     (dest / 'version.txt').write_text(version + '\n')
+
+    # The flasher used to be served from /esp32-flasher/ (branch-based Pages);
+    # keep that address working for links already shared.
+    legacy = site / 'esp32-flasher'
+    legacy.mkdir()
+    for item in ('index.html', 'manifests', 'firmware'):
+        src = site / item
+        if src.is_dir():
+            shutil.copytree(src, legacy / item)
+        else:
+            shutil.copy2(src, legacy / item)
     print(f'site assembled in {site} with firmware v{version}')
 
 
