@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120.0mm" height="128.0mm" viewBox="0 0 120.0 128.0" font-family="Helvetica,Arial,sans-serif">
+<rect x="0" y="0" width="120.0" height="128.0" fill="white"/>
+<text x="6" y="7" font-size="4" font-weight="bold">DevKit socket fit template - print at 100% (actual size)</text>
+<text x="6" y="13" font-size="2.6">1. Check the 50 mm ruler with a real ruler.</text>
+<text x="6" y="17" font-size="2.6">2. Lay your ESP32-S3 N16R8 face-up: antenna at top, USB at bottom.</text>
+<text x="6" y="21" font-size="2.6">3. Every pin must sit on a circle, and each label must match your board.</text>
+<line x1="6.0" y1="120.0" x2="56.0" y2="120.0" stroke="black" stroke-width="0.3"/>
+<line x1="6.0" y1="120.0" x2="6.0" y2="117.0" stroke="black" stroke-width="0.25"/>
+<text x="6.0" y="116.4" font-size="2" text-anchor="middle">0</text>
+<line x1="11.0" y1="120.0" x2="11.0" y2="118.4" stroke="black" stroke-width="0.25"/>
+<line x1="16.0" y1="120.0" x2="16.0" y2="117.0" stroke="black" stroke-width="0.25"/>
+<text x="16.0" y="116.4" font-size="2" text-anchor="middle">10</text>
+<line x1="21.0" y1="120.0" x2="21.0" y2="118.4" stroke="black" stroke-width="0.25"/>
+<line x1="26.0" y1="120.0" x2="26.0" y2="117.0" stroke="black" stroke-width="0.25"/>
+<text x="26.0" y="116.4" font-size="2" text-anchor="middle">20</text>
+<line x1="31.0" y1="120.0" x2="31.0" y2="118.4" stroke="black" stroke-width="0.25"/>
+<line x1="36.0" y1="120.0" x2="36.0" y2="117.0" stroke="black" stroke-width="0.25"/>
+<text x="36.0" y="116.4" font-size="2" text-anchor="middle">30</text>
+<line x1="41.0" y1="120.0" x2="41.0" y2="118.4" stroke="black" stroke-width="0.25"/>
+<line x1="46.0" y1="120.0" x2="46.0" y2="117.0" stroke="black" stroke-width="0.25"/>
+<text x="46.0" y="116.4" font-size="2" text-anchor="middle">40</text>
+<line x1="51.0" y1="120.0" x2="51.0" y2="118.4" stroke="black" stroke-width="0.25"/>
+<line x1="56.0" y1="120.0" x2="56.0" y2="117.0" stroke="black" stroke-width="0.25"/>
+<text x="56.0" y="116.4" font-size="2" text-anchor="middle">50</text>
+<text x="59.0" y="120.0" font-size="2.4">50 mm - must measure exactly 50 mm</text>
+<rect x="46.44" y="27.92688" width="25.98" height="69.9304" fill="none" stroke="#999" stroke-width="0.25" stroke-dasharray="1.5,1"/>
+<text x="59.43" y="31.92688" font-size="2.4" text-anchor="middle" fill="#666">ANTENNA END</text>
+<text x="59.43" y="96.35728" font-size="2.4" text-anchor="middle" fill="#666">USB END</text>
+<text x="59.43" y="62.0" font-size="2.2" text-anchor="middle" fill="#666">row spacing</text>
+<text x="59.43" y="65.0" font-size="2.2" text-anchor="middle" fill="#666">22.86 mm</text>
+<line x1="48.0" y1="67.0" x2="70.86" y2="67.0" stroke="#666" stroke-width="0.2"/>
+<circle cx="48.0" cy="35.0" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="35.0" r="0.15" fill="black"/>
+<text x="45.8" y="35.8" font-size="2.1" text-anchor="end" font-weight="bold">3V3</text>
+<circle cx="70.86" cy="35.0" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="35.0" r="0.15" fill="black"/>
+<text x="73.06" y="35.8" font-size="2.1" text-anchor="start" font-weight="bold">G</text>
+<circle cx="48.0" cy="37.54" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="37.54" r="0.15" fill="black"/>
+<text x="45.8" y="38.339999999999996" font-size="2.1" text-anchor="end" font-weight="bold">3V3</text>
+<circle cx="70.86" cy="37.54" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="37.54" r="0.15" fill="black"/>
+<text x="73.06" y="38.339999999999996" font-size="2.1" text-anchor="start" font-weight="normal">TX</text>
+<circle cx="48.0" cy="40.08" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="40.08" r="0.15" fill="black"/>
+<text x="45.8" y="40.879999999999995" font-size="2.1" text-anchor="end" font-weight="normal">RST</text>
+<circle cx="70.86" cy="40.08" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="40.08" r="0.15" fill="black"/>
+<text x="73.06" y="40.879999999999995" font-size="2.1" text-anchor="start" font-weight="normal">RX</text>
+<circle cx="48.0" cy="42.62" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="42.62" r="0.15" fill="black"/>
+<text x="45.8" y="43.419999999999995" font-size="2.1" text-anchor="end" font-weight="bold">4</text>
+<circle cx="70.86" cy="42.62" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="42.62" r="0.15" fill="black"/>
+<text x="73.06" y="43.419999999999995" font-size="2.1" text-anchor="start" font-weight="bold">1</text>
+<circle cx="48.0" cy="45.16" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="45.16" r="0.15" fill="black"/>
+<text x="45.8" y="45.959999999999994" font-size="2.1" text-anchor="end" font-weight="bold">5</text>
+<circle cx="70.86" cy="45.16" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="45.16" r="0.15" fill="black"/>
+<text x="73.06" y="45.959999999999994" font-size="2.1" text-anchor="start" font-weight="bold">2</text>
+<circle cx="48.0" cy="47.7" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="47.7" r="0.15" fill="black"/>
+<text x="45.8" y="48.5" font-size="2.1" text-anchor="end" font-weight="bold">6</text>
+<circle cx="70.86" cy="47.7" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="47.7" r="0.15" fill="black"/>
+<text x="73.06" y="48.5" font-size="2.1" text-anchor="start" font-weight="normal">42</text>
+<circle cx="48.0" cy="50.24" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="50.24" r="0.15" fill="black"/>
+<text x="45.8" y="51.04" font-size="2.1" text-anchor="end" font-weight="bold">7</text>
+<circle cx="70.86" cy="50.24" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="50.24" r="0.15" fill="black"/>
+<text x="73.06" y="51.04" font-size="2.1" text-anchor="start" font-weight="normal">41</text>
+<circle cx="48.0" cy="52.78" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="52.78" r="0.15" fill="black"/>
+<text x="45.8" y="53.58" font-size="2.1" text-anchor="end" font-weight="bold">15</text>
+<circle cx="70.86" cy="52.78" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="52.78" r="0.15" fill="black"/>
+<text x="73.06" y="53.58" font-size="2.1" text-anchor="start" font-weight="normal">40</text>
+<circle cx="48.0" cy="55.32" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="55.32" r="0.15" fill="black"/>
+<text x="45.8" y="56.12" font-size="2.1" text-anchor="end" font-weight="bold">16</text>
+<circle cx="70.86" cy="55.32" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="55.32" r="0.15" fill="black"/>
+<text x="73.06" y="56.12" font-size="2.1" text-anchor="start" font-weight="normal">39</text>
+<circle cx="48.0" cy="57.86" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="57.86" r="0.15" fill="black"/>
+<text x="45.8" y="58.66" font-size="2.1" text-anchor="end" font-weight="bold">17</text>
+<circle cx="70.86" cy="57.86" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="57.86" r="0.15" fill="black"/>
+<text x="73.06" y="58.66" font-size="2.1" text-anchor="start" font-weight="normal">38</text>
+<circle cx="48.0" cy="60.4" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="60.4" r="0.15" fill="black"/>
+<text x="45.8" y="61.199999999999996" font-size="2.1" text-anchor="end" font-weight="bold">18</text>
+<circle cx="70.86" cy="60.4" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="60.4" r="0.15" fill="black"/>
+<text x="73.06" y="61.199999999999996" font-size="2.1" text-anchor="start" font-weight="normal">37</text>
+<circle cx="48.0" cy="62.94" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="62.94" r="0.15" fill="black"/>
+<text x="45.8" y="63.739999999999995" font-size="2.1" text-anchor="end" font-weight="bold">8</text>
+<circle cx="70.86" cy="62.94" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="62.94" r="0.15" fill="black"/>
+<text x="73.06" y="63.739999999999995" font-size="2.1" text-anchor="start" font-weight="normal">36</text>
+<circle cx="48.0" cy="65.48" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="65.48" r="0.15" fill="black"/>
+<text x="45.8" y="66.28" font-size="2.1" text-anchor="end" font-weight="normal">3</text>
+<circle cx="70.86" cy="65.48" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="65.48" r="0.15" fill="black"/>
+<text x="73.06" y="66.28" font-size="2.1" text-anchor="start" font-weight="normal">35</text>
+<circle cx="48.0" cy="68.02000000000001" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="68.02000000000001" r="0.15" fill="black"/>
+<text x="45.8" y="68.82000000000001" font-size="2.1" text-anchor="end" font-weight="normal">46</text>
+<circle cx="70.86" cy="68.02000000000001" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="68.02000000000001" r="0.15" fill="black"/>
+<text x="73.06" y="68.82000000000001" font-size="2.1" text-anchor="start" font-weight="normal">0</text>
+<circle cx="48.0" cy="70.56" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="70.56" r="0.15" fill="black"/>
+<text x="45.8" y="71.36" font-size="2.1" text-anchor="end" font-weight="bold">9</text>
+<circle cx="70.86" cy="70.56" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="70.56" r="0.15" fill="black"/>
+<text x="73.06" y="71.36" font-size="2.1" text-anchor="start" font-weight="normal">45</text>
+<circle cx="48.0" cy="73.1" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="73.1" r="0.15" fill="black"/>
+<text x="45.8" y="73.89999999999999" font-size="2.1" text-anchor="end" font-weight="bold">10</text>
+<circle cx="70.86" cy="73.1" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="73.1" r="0.15" fill="black"/>
+<text x="73.06" y="73.89999999999999" font-size="2.1" text-anchor="start" font-weight="bold">48</text>
+<circle cx="48.0" cy="75.64" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="75.64" r="0.15" fill="black"/>
+<text x="45.8" y="76.44" font-size="2.1" text-anchor="end" font-weight="bold">11</text>
+<circle cx="70.86" cy="75.64" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="75.64" r="0.15" fill="black"/>
+<text x="73.06" y="76.44" font-size="2.1" text-anchor="start" font-weight="bold">47</text>
+<circle cx="48.0" cy="78.18" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="78.18" r="0.15" fill="black"/>
+<text x="45.8" y="78.98" font-size="2.1" text-anchor="end" font-weight="bold">12</text>
+<circle cx="70.86" cy="78.18" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="78.18" r="0.15" fill="black"/>
+<text x="73.06" y="78.98" font-size="2.1" text-anchor="start" font-weight="bold">21</text>
+<circle cx="48.0" cy="80.72" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="48.0" cy="80.72" r="0.15" fill="black"/>
+<text x="45.8" y="81.52" font-size="2.1" text-anchor="end" font-weight="bold">13</text>
+<circle cx="70.86" cy="80.72" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="80.72" r="0.15" fill="black"/>
+<text x="73.06" y="81.52" font-size="2.1" text-anchor="start" font-weight="normal">20</text>
+<circle cx="47.99632" cy="83.25728000000001" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="47.99632" cy="83.25728000000001" r="0.15" fill="black"/>
+<text x="45.796319999999994" y="84.05728" font-size="2.1" text-anchor="end" font-weight="bold">14</text>
+<circle cx="70.86" cy="83.25999999999999" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="83.25999999999999" r="0.15" fill="black"/>
+<text x="73.06" y="84.05999999999999" font-size="2.1" text-anchor="start" font-weight="normal">19</text>
+<circle cx="47.99632" cy="85.79728" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="47.99632" cy="85.79728" r="0.15" fill="black"/>
+<text x="45.796319999999994" y="86.59728" font-size="2.1" text-anchor="end" font-weight="bold">5V</text>
+<circle cx="70.86" cy="85.8" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="85.8" r="0.15" fill="black"/>
+<text x="73.06" y="86.6" font-size="2.1" text-anchor="start" font-weight="bold">G</text>
+<circle cx="47.99632" cy="88.33727999999999" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="47.99632" cy="88.33727999999999" r="0.15" fill="black"/>
+<text x="45.796319999999994" y="89.13727999999999" font-size="2.1" text-anchor="end" font-weight="bold">G</text>
+<circle cx="70.86" cy="88.34" r="0.9" fill="none" stroke="black" stroke-width="0.25"/>
+<circle cx="70.86" cy="88.34" r="0.15" fill="black"/>
+<text x="73.06" y="89.14" font-size="2.1" text-anchor="start" font-weight="bold">G</text>
+<text x="34.0" y="94.0" font-size="2" text-anchor="middle">J1</text>
+<text x="84.86" y="94.0" font-size="2" text-anchor="middle">J3</text>
+<text x="6" y="126.0" font-size="2">Bold = pins this project uses. Geometry from Espressif official KiCad footprint ESP32-S3-DevKitC.</text>
+</svg>

@@ -31,7 +31,7 @@
 // ===============================================================
 // VERSION & PSRAM SUPPORT
 // ===============================================================
-#define FIRMWARE_VERSION "3.3.3"
+#define FIRMWARE_VERSION "3.4.0"
 
 // PSRAM Allocator for large JSON documents
 struct PSRAMAllocator {
@@ -73,6 +73,12 @@ struct PSRAMAllocator {
 #define READER1_BEEP        10
 #define READER2_LED         11
 #define READER2_BEEP        12
+
+// Fire loop sense from the carrier PCB: HIGH = fire loop open (alarm). The
+// carrier releases both doors in hardware; firmware only logs the event.
+// Configured INPUT_PULLDOWN so boards wired without the carrier read "no alarm".
+#define FIRE_SENSE_PIN      21
+#define FIRE_DEBOUNCE_MS    500
 
 // ✅ EMERGENCY MODE CONSTANTS - MUST BE DEFINED FIRST!
 #define EMERGENCY_NONE      0
@@ -212,6 +218,7 @@ struct BoardConfig {
 BoardConfig config;
 DoorConfig doors[2];
 std::vector<AccessLog> logQueue;
+volatile bool fireAlarmActive = false;   // debounced state of FIRE_SENSE_PIN
 
 // ===============================================================
 // DUAL-CORE: outbound network I/O runs on Core 0 so it never blocks the
@@ -635,14 +642,16 @@ void validatePins() {
         RELAY_DOOR1, RELAY_DOOR2, 
         REX_BUTTON_DOOR1, REX_BUTTON_DOOR2, 
         LED_STATUS, BEEPER,
-        READER1_LED, READER1_BEEP, 
-        READER2_LED, READER2_BEEP
+        READER1_LED, READER1_BEEP,
+        READER2_LED, READER2_BEEP,
+        FIRE_SENSE_PIN
     };
-    
+    const int usedCount = sizeof(usedPins) / sizeof(usedPins[0]);
+
     bool hasConflict = false;
-    
+
     for (int r = 0; r < 3; r++) {
-        for (int u = 0; u < 14; u++) {
+        for (int u = 0; u < usedCount; u++) {
             if (reservedPins[r] == usedPins[u]) {
                 addLiveLog("🚨 CRITICAL: Pin " + String(reservedPins[r]) + " is reserved for PSRAM!");
                 hasConflict = true;
@@ -1050,7 +1059,7 @@ void startWiFiManager() {
     blinkLED(5);
     
     server.on("/", HTTP_GET, []() {
-        String html = "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width, initial-scale=1'>";
+        String html = "<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>";
         html += "<style>body{font-family:Arial;margin:40px;background:#f0f0f0}";
         html += ".container{background:white;padding:30px;border-radius:10px;max-width:500px;margin:auto}";
         html += "h1{color:#333}input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:5px;box-sizing:border-box}";
@@ -1088,7 +1097,7 @@ void startWiFiManager() {
         html += "<button type='submit'>💾 Save & Connect</button>";
         html += "</form></div></body></html>";
 
-        server.send(200, "text/html", html);
+        server.send(200, "text/html; charset=utf-8", html);
     });
 
     server.on("/save", HTTP_POST, []() {
@@ -1112,13 +1121,13 @@ void startWiFiManager() {
 
         saveConfig();
         
-        String html = "<!DOCTYPE html><html><head><meta http-equiv='refresh' content='10;url=/'>";
+        String html = "<!DOCTYPE html><html><head><meta charset='utf-8'><meta http-equiv='refresh' content='10;url=/'>";
         html += "<style>body{font-family:Arial;text-align:center;padding:50px;background:#f0f0f0}";
         html += ".success{background:white;padding:40px;border-radius:10px;max-width:400px;margin:auto}</style></head><body>";
         html += "<div class='success'><h1>✅ Configuration Saved!</h1>";
         html += "<p>Connecting to WiFi...</p><p>Board will restart in 10 seconds.</p></div></body></html>";
         
-        server.send(200, "text/html", html);
+        server.send(200, "text/html; charset=utf-8", html);
         
         delay(3000);
         ESP.restart();
@@ -1866,6 +1875,24 @@ void processAccessAttempt(int doorNumber, const String& credential, const String
     enqueueAccessLog(log);
 }
 
+// One log entry per door: the carrier releases both doors on a fire alarm.
+void logFireEvent(bool active) {
+    addLiveLog(active ? "🔥 FIRE ALARM - fire loop open, both doors released by carrier board"
+                      : "✅ Fire alarm cleared - fire loop closed again");
+    for (int d = 1; d <= 2; d++) {
+        AccessLog log;
+        log.timestamp = getTimestamp();
+        log.doorNumber = d;
+        log.userName = "FIRE ALARM";
+        log.credential = "";
+        log.credentialType = "fire_alarm";
+        log.granted = active;
+        log.reason = active ? "Fire alarm triggered - door released"
+                            : "Fire alarm cleared - normal operation";
+        enqueueAccessLog(log);
+    }
+}
+
 // ===============================================================
 // WIEGAND PROCESSING (WITH RAW DATA LOGGING)
 // ===============================================================
@@ -2132,7 +2159,7 @@ void setupWebInterface() {
         if (config.emergencyMode == "lock") emergencyColor = "#ef4444";
         if (config.emergencyMode == "unlock") emergencyColor = "#f59e0b";
         
-        String html = "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width, initial-scale=1'>";
+        String html = "<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>";
         html += "<style>";
         html += "body{font-family:Arial;margin:0;padding:0;background:#f0f0f0}";
         html += ".container{max-width:1200px;margin:auto;padding:20px}";
@@ -2253,6 +2280,7 @@ void setupWebInterface() {
                                String((upSec % 3600) / 60) + "m " + String(upSec % 60) + "s";
             html += "<tr><td><b>Uptime:</b></td><td>" + uptimeStr + "</td></tr>";
             html += "<tr><td><b>Last Reset Reason:</b></td><td><b>" + resetReasonString() + "</b></td></tr>";
+            html += "<tr><td><b>Fire Loop:</b></td><td><b>" + String(fireAlarmActive ? "🔥 ALARM - doors released" : "OK") + "</b></td></tr>";
         }
         html += "<tr><td><b>Firmware:</b></td><td>v" + String(FIRMWARE_VERSION) + "</td></tr>";
         html += "</table>";
@@ -2305,7 +2333,7 @@ void setupWebInterface() {
         html += "</div>";
         html += "</body></html>";
         
-        server.send(200, "text/html", html);
+        server.send(200, "text/html; charset=utf-8", html);
     });
     
     // API: Get logs as JSON
@@ -2331,7 +2359,7 @@ void setupWebInterface() {
         String staticChecked = config.useStaticIP ? "checked" : "";
         String staticDisplay = config.useStaticIP ? "block" : "none";
 
-        String html = "<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width, initial-scale=1'>";
+        String html = "<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>";
         html += "<style>body{font-family:Arial;margin:20px;background:#f0f0f0}";
         html += ".container{background:white;padding:30px;border-radius:10px;max-width:600px;margin:auto}";
         html += "h1{color:#333}input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:5px;box-sizing:border-box}";
@@ -2386,7 +2414,7 @@ void setupWebInterface() {
         html += "<button onclick=\"if(confirm('Reset WiFi settings and restart in AP mode?'))location.href='/reset-wifi'\" style='background:#f44336;margin-top:10px'>Reset WiFi Settings</button>";
         html += "</div></body></html>";
 
-        server.send(200, "text/html", html);
+        server.send(200, "text/html; charset=utf-8", html);
     });
     
     // Save configuration
@@ -2424,7 +2452,7 @@ void setupWebInterface() {
         bool networkChanged = (previousStaticIP != config.useStaticIP) ||
                               (config.useStaticIP && previousIP != config.staticIP);
 
-        String html = "<!DOCTYPE html><html><head>";
+        String html = "<!DOCTYPE html><html><head><meta charset='utf-8'>";
         if (networkChanged) {
             html += "<meta http-equiv='refresh' content='10;url=/'>";
         } else {
@@ -2439,7 +2467,7 @@ void setupWebInterface() {
         }
         html += "</body></html>";
 
-        server.send(200, "text/html", html);
+        server.send(200, "text/html; charset=utf-8", html);
 
         if (config.controllerIP.length() > 0) {
             delay(1000);
@@ -2457,14 +2485,14 @@ void setupWebInterface() {
     server.on("/reset-wifi", HTTP_GET, []() {
         if (!checkAuth()) return;
 
-        String html = "<!DOCTYPE html><html><head><meta http-equiv='refresh' content='5;url=http://192.168.4.1'></head>";
+        String html = "<!DOCTYPE html><html><head><meta charset='utf-8'><meta http-equiv='refresh' content='5;url=http://192.168.4.1'></head>";
         html += "<body style='text-align:center;padding:50px;font-family:Arial'>";
         html += "<h1>🔄 Resetting WiFi...</h1>";
         html += "<p>Board will restart in AP mode.</p>";
         html += "<p>Connect to the AP and go to http://192.168.4.1</p>";
         html += "</body></html>";
 
-        server.send(200, "text/html", html);
+        server.send(200, "text/html; charset=utf-8", html);
 
         delay(2000);
 
@@ -2975,7 +3003,7 @@ if (syncDoc.containsKey("user_schedules")) {
     server.on("/update", HTTP_GET, []() {
         if (!checkAuth()) return;
         
-        String html = "<!DOCTYPE html><html><head>";
+        String html = "<!DOCTYPE html><html><head><meta charset='utf-8'>";
         html += "<meta name='viewport' content='width=device-width, initial-scale=1'>";
         html += "<title>Firmware Update - " + config.boardName + "</title>";
         html += "<style>";
@@ -3097,7 +3125,7 @@ if (syncDoc.containsKey("user_schedules")) {
         
         html += "</body></html>";
         
-        server.send(200, "text/html", html);
+        server.send(200, "text/html; charset=utf-8", html);
     });
     
     // ===== OTA UPDATE HANDLER (receives the firmware) =====
@@ -3150,7 +3178,7 @@ if (syncDoc.containsKey("user_schedules")) {
     server.on("/restart", HTTP_GET, []() {
         if (!checkAuth()) return;
         
-        server.send(200, "text/html", "<html><body><h1>Restarting...</h1></body></html>");
+        server.send(200, "text/html; charset=utf-8", "<html><body><h1>Restarting...</h1></body></html>");
         delay(1000);
         ESP.restart();
     });
@@ -3296,7 +3324,9 @@ WiFi.mode(WIFI_STA);
     digitalWrite(doors[1].relayPin, LOW);
     digitalWrite(doors[1].readerLedPin, LOW); // ✅ NEW
     digitalWrite(doors[1].readerBeepPin, LOW);// ✅ NEW
-    
+
+    pinMode(FIRE_SENSE_PIN, INPUT_PULLDOWN);
+
     door1Wiegand = &doors[0].wiegand;
     door2Wiegand = &doors[1].wiegand;
 
@@ -3506,6 +3536,18 @@ void loop() {
             addLiveLog("🚪 REX button pressed - Door " + String(r + 1));
             unlockDoor(r + 1);
         }
+    }
+
+    // Fire loop sense - report state changes once stable for FIRE_DEBOUNCE_MS
+    static bool fireRaw = false;
+    static unsigned long fireRawSince = 0;
+    bool fireNow = digitalRead(FIRE_SENSE_PIN) == HIGH;
+    if (fireNow != fireRaw) {
+        fireRaw = fireNow;
+        fireRawSince = now;
+    } else if (fireRaw != fireAlarmActive && now - fireRawSince >= FIRE_DEBOUNCE_MS) {
+        fireAlarmActive = fireRaw;
+        logFireEvent(fireAlarmActive);
     }
 
     // ----- Slow loop detection -----
