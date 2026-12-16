@@ -1,7 +1,6 @@
 {
   "name": "Access Control - ESP32-S3 N16R8 (16MB Flash + 8MB PSRAM)",
   "version": "3.2.3",
-  "home_assistant_domain": "esphome",
   "new_install_prompt_erase": true,
   "builds": [
     {

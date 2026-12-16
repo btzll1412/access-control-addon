@@ -4,7 +4,12 @@ Flash ESP32 boards directly from your browser - no Arduino IDE needed!
 
 ## 🚀 Quick Start
 
-**Visit the web flasher:** Open `index.html` in Chrome or Edge
+**Web flasher link:** https://btzll1412.github.io/access-control-addon/ (Chrome or Edge)
+
+The ESP32-S3 N16R8 firmware is compiled automatically by GitHub Actions
+(`.github/workflows/web-flasher.yml`) whenever the source changes, and the page
+is republished from `main`. The page also offers the compiled `firmware.bin`
+for OTA updates through a board's `/update` page.
 
 1. Connect your ESP32 via USB
 2. **Select your board type** from the dropdown

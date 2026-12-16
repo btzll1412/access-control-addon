@@ -2,7 +2,13 @@
 
 Firmware files for ESP32-S3 boards with 16MB Flash and 8MB PSRAM.
 
-## Required Files (You Need to Generate These)
+## Built automatically
+
+These files are rebuilt by GitHub Actions (`.github/workflows/web-flasher.yml`) on
+every change to the firmware source, and published with the web flasher. The
+manual steps below are only needed to build by hand.
+
+## Required Files
 
 After compiling in Arduino IDE, you need these 4 files:
 - `bootloader.bin`
@@ -19,7 +25,7 @@ After compiling in Arduino IDE, you need these 4 files:
 3. **Flash Size:** "16MB (128Mb)"
 4. **Flash Mode:** "QIO 80MHz"
 5. **PSRAM:** "OPI PSRAM"
-6. **Partition Scheme:** "16M Flash (3MB APP/9.9MB FATFS)" or "Default 4MB with spiffs"
+6. **Partition Scheme:** "8M with spiffs (3MB APP/1.5MB SPIFFS)" (this is what the boards in the field use; LittleFS stores its data in the "spiffs" partition)
 7. **Upload Speed:** "921600"
 
 ### Export Compiled Binary

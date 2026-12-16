@@ -1,0 +1,76 @@
+name: Build firmware and publish web flasher
+
+# Every change to the firmware or flasher page recompiles the ESP32-S3 N16R8
+# firmware with pinned tool versions. On main, the flasher site (with the new
+# firmware) is published to GitHub Pages. On other branches it is only built,
+# which still proves the firmware compiles.
+on:
+  push:
+    paths:
+      - 'esp32-flasher/**'
+      - '.github/workflows/web-flasher.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: web-flasher-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  ESP32_CORE: esp32:esp32@3.0.7
+  ARDUINOJSON: ArduinoJson@6.21.5
+  # Must match the boards in the field: "8M with spiffs (3MB APP/1.5MB SPIFFS)"
+  # (LittleFS mounts the "spiffs" partition), 16MB flash, QIO 80MHz, OPI PSRAM.
+  FQBN: esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,FlashMode=qio,PSRAM=opi,PartitionScheme=default_8MB
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: arduino/setup-arduino-cli@v2
+
+      - name: Install ESP32 core and libraries
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install "$ESP32_CORE"
+          arduino-cli lib install "$ARDUINOJSON"
+
+      - name: Compile ESP32-S3 N16R8 firmware
+        run: |
+          mkdir -p build/sketch/AccessControleESP32N16R8
+          cp esp32-flasher/SOURCE_CODE/AccessControleESP32N16R8.ino build/sketch/AccessControleESP32N16R8/
+          arduino-cli compile --fqbn "$FQBN" --warnings default \
+            --output-dir build/out build/sketch/AccessControleESP32N16R8
+          ls -la build/out
+
+      - name: Assemble flasher site
+        run: python3 esp32-flasher/tools/assemble_site.py build/out build/site
+
+      - name: Keep the compiled firmware (for OTA updates)
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-esp32-s3-n16r8
+          path: build/site/firmware/esp32-n16r8/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
