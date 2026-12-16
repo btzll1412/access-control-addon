@@ -1,4 +1,4 @@
-"""Netlist + component placement for the Access Control Carrier Board rev D.
+"""Netlist + component placement for the Access Control Carrier Board rev D2.
 
 This file IS the schematic: every component, its footprint, its position on
 the board, and the net attached to every pin. generate_board.py turns it into
@@ -47,7 +47,7 @@ Fire logic: loop closed (normal) -> FIREB = 12 V -> K4 energized, PNP Q_F off.
   alarm), GPIO21 sees the loop open and the firmware logs the event.
 
 Power inputs: A and B, each = screw terminal || barrel jack (centre +),
-  own 3 A PTC + SMBJ18A, then an LM74700 ideal diode (N-MOSFET, source =
+  own 3 A / 30 V PTC + bidirectional SMBJ18CA, then an LM74700 ideal diode (N-MOSFET, source =
   ANODE = input, drain = CATHODE = rail). Whichever input is higher feeds the
   +12VF rail; plugging / unplugging either never interrupts the board, and the
   ideal diodes also block reverse polarity.
@@ -65,7 +65,8 @@ Ethernet: W5500 (SPI) per WIZnet's official W5500-EVB-Pico reference
   RST=GPIO1.
 
 Lock outputs (per door): 4 screws COM | NO | NC | GND, max 30 V DC / 24 V AC.
-  WET jumpers ON  (J_WD 1-2 and 3-4): COM = board 12 V, flyback diodes to GND.
+  WET: caps ON both 2-pin jumpers (J_WDxA power, J_WDxB diodes, 5.08 mm apart so
+  a cap cannot be fitted across them): COM = board 12 V, flyback diodes to GND.
   DRY jumpers OFF: COM isolated, flyback diodes disconnected; bidirectional
   TVS across COM-NO / COM-NC protects the contacts for AC or DC.
 """
@@ -99,11 +100,15 @@ FP = {
     'CP8':  (STD, 'Capacitor_SMD', 'CP_Elec_8x10.5'),
     'L12':  (STD, 'Inductor_SMD', 'L_12x12mm_H8mm'),
     'F1812': (STD, 'Fuse', 'Fuse_1812_4532Metric'),
+    'F2920': (STD, 'Fuse', 'Fuse_2920_7451Metric'),
+    'HDR2': (STD, 'Connector_PinHeader_2.54mm', 'PinHeader_1x02_P2.54mm_Vertical'),
+    'TANT_B': (STD, 'Capacitor_Tantalum_SMD', 'CP_EIA-3528-21_Kemet-B'),
     'HDR3': (STD, 'Connector_PinHeader_2.54mm', 'PinHeader_1x03_P2.54mm_Vertical'),
     'HDR6': (STD, 'Connector_PinHeader_2.54mm', 'PinHeader_1x06_P2.54mm_Vertical'),
     'BUZZ': (STD, 'Buzzer_Beeper', 'Buzzer_12x9.5RM7.6'),
     'HOLE': (STD, 'MountingHole', 'MountingHole_3.2mm_M3_Pad_Via'),
     'DEVKIT': (ESP, 'Espressif', 'ESP32-S3-DevKitC'),
+    'SKT22': (STD, 'Connector_PinSocket_2.54mm', 'PinSocket_1x22_P2.54mm_Vertical'),
     'BARREL': (STD, 'Connector_BarrelJack', 'BarrelJack_Horizontal'),
     'RJ45': (STD, 'Connector_RJ', 'RJ45_Hanrun_HR911105A_Horizontal'),
     'SO8': (STD, 'Package_SO', 'SOIC-8_3.9x4.9mm_P1.27mm'),
@@ -177,8 +182,10 @@ def edge_terminal(ref, value, side, first, nets):
 # ===================================================== power inputs A and B
 # support circuits (rev C frame, shifted down with everything else)
 for tag, row in (('A', 3.0), ('B', 9.5)):
-    add(f'F_IN{tag}', 'F1812', 'PTC 3A', 11.0, row, 0, {'1': f'VIN_{tag}', '2': f'VINF_{tag}'})
-    add(f'TVS_IN{tag}', 'SMB', 'SMBJ18A', 19.0, row, 0, {'1': f'VINF_{tag}', '2': 'GND'})
+    add(f'F_IN{tag}', 'F2920', 'PTC 3A 30V', 10.6, row, 0, {'1': f'VIN_{tag}', '2': f'VINF_{tag}'})
+    # bidirectional: a reversed supply is blocked by the LM74700 instead of
+    # flowing forward through a unidirectional TVS
+    add(f'TVS_IN{tag}', 'SMB', 'SMBJ18CA', 20.0, row, 0, {'1': f'VINF_{tag}', '2': 'GND'})
     add(f'Q_ID{tag}', 'SO8', 'NMOS 40V 10A', 28.0, row, 0,
         {'1': f'VINF_{tag}', '2': f'VINF_{tag}', '3': f'VINF_{tag}', '4': f'IDG_{tag}',
          '5': '+12VF', '6': '+12VF', '7': '+12VF', '8': '+12VF'})
@@ -196,8 +203,8 @@ add('C1', 'CP10', '1000uF/25V', 20.0, 19.5, 0, {'1': '+12VF', '2': 'GND'})
 # ================================================================ TOP: 5 V buck
 add('U1', 'TO263', 'LM2596S-5.0', 56.0, 8.0, 0,
     {'1': '+12VF', '2': 'SW', '3': 'GND', '4': '+5V', '5': 'GND'})
-add('C2', 'CP8', '100uF/25V', 34.0, 20.0, 0, {'1': '+12VF', '2': 'GND'})
-add('C4', 'C603', '100nF', 46.0, 17.0, 0, {'1': '+12VF', '2': 'GND'})
+add('C2', 'CP8', '100uF/35V', 34.0, 20.0, 0, {'1': '+12VF', '2': 'GND'})
+add('C4', 'C603', '100nF 50V', 46.0, 17.0, 0, {'1': '+12VF', '2': 'GND'})
 add('D2', 'SMA', 'SS34', 55.0, 19.0, 0, {'1': 'SW', '2': 'GND'})
 add('L1', 'L12', '33uH 3A', 71.0, 9.0, 0, {'1': 'SW', '2': '+5V'})
 add('C3', 'CP8', '220uF/10V', 86.0, 8.0, 0, {'1': '+5V', '2': 'GND'})
@@ -224,7 +231,7 @@ edge_terminal('J5', 'FIRE OUT', 'T', 129.84, ['FOUT_COM', 'FOUT_NO', 'FOUT_NC'])
 silk('COM', 129.84, 10.6)
 silk('NO', 134.92, 10.6)
 silk('NC', 140.0, 10.6)
-silk('FIRE OUT (dry)', 134.92, 12.4, 0.9)
+silk('FIRE OUT (dry) - NC CLOSES ON ALARM', 134.92, 12.4, 0.8)
 FIXED = False
 add('K4', 'RLY', 'SRD-12VDC-SL-C', 131.0, 23.5, 0,
     {'1': 'FOUT_COM', '2': 'FIREB', '5': 'GND', '3': 'FOUT_NO', '4': 'FOUT_NC'})
@@ -243,7 +250,7 @@ add('R5', 'R603', '10k', 64.0, 33.5, 0, {'1': '+3V3', '2': 'FIRE_O'})
 add('Q_F', 'SOT23P', 'S8550', 80.0, 31.0, 0,
     {'1': 'QF_B', '2': '+12VF', '3': 'FIRE_DRV'})
 add('R_FB', 'R603', '10k', 80.0, 35.5, 0, {'1': 'FIREB', '2': 'QF_B'})
-add('R_FE', 'R603', '47k', 80.0, 27.0, 0, {'1': 'QF_B', '2': '+12VF'})
+add('R_FE', 'R603', '4.7k', 80.0, 27.0, 0, {'1': 'QF_B', '2': '+12VF'})
 add('LED_F', 'LED603', 'red FIRE ALARM', 86.0, 29.0, 0, {'2': 'FIRE_DRV', '1': 'LED_FK'})
 add('R_FL', 'R603', '4.7k', 86.0, 32.0, 0, {'1': 'LED_FK', '2': 'GND'})
 silk('FIRE ALARM', 86.0, 26.6, 0.8)
@@ -269,8 +276,13 @@ DEVKIT_PINS = {
 }
 DEVKIT_X = BOARD_W / 2 - 22.86 / 2           # pad 1 column
 DEVKIT_Y = BOARD_H - 0.5 - 62.86              # so the USB end meets the bottom edge
-add('U2', 'DEVKIT', 'ESP32-S3-DevKitC-1 N16R8 (2x 1x22 sockets)',
-    DEVKIT_X, DEVKIT_Y, 0, DEVKIT_PINS)
+# Two real 1x22 female sockets (1.0 mm holes for socket legs) at the DevKit's
+# pin positions. J_SKT1 = DevKit J1 (pads 1-22 top->bottom); J_SKT2 = DevKit J3,
+# whose top pin is DevKit pad 44 and bottom pin pad 23.
+add('J_SKT1', 'SKT22', 'Female header 1x22 2.54mm',
+    DEVKIT_X, DEVKIT_Y, 0, {str(k): DEVKIT_PINS[str(k)] for k in range(1, 23)})
+add('J_SKT2', 'SKT22', 'Female header 1x22 2.54mm',
+    DEVKIT_X + 22.86, DEVKIT_Y, 0, {str(k): DEVKIT_PINS[str(45 - k)] for k in range(1, 23)})
 silk('USB PORTS THIS END', BOARD_W / 2, BOARD_H - 3.0, 1.0)
 silk('ESP32-S3 DevKitC-1 N16R8 - ANTENNA THIS END', BOARD_W / 2, DEVKIT_Y - 9.2, 0.9)
 
@@ -350,7 +362,7 @@ def door(d):
             {'1': f'{net}_A', '2': f'{net}_K'})
         dip(f'U_W{idx}', 'DIP6', 'H11L1', 26.5, row,
             {'1': f'{net}_A', '2': f'{net}_K', '4': f'{net}_O', '5': 'GND', '6': '+3V3'})
-        add(f'R_WA{idx}', 'R805', '2k', X(31.5), row, r0, {'1': '+12VF', '2': f'{net}_A'})
+        add(f'R_WA{idx}', 'R805', '820R', X(31.5), row, r0, {'1': '+5V', '2': f'{net}_A'})
         add(f'R_WP{idx}', 'R603', '4.7k', X(37), row, r0, {'1': '+3V3', '2': f'{net}_O'})
         add(f'C_WB{idx}', 'C603', '100nF', X(42), row, r0, {'1': '+3V3', '2': 'GND'})
     # firmware GPIO nets come straight off the opto output nets
@@ -387,12 +399,14 @@ def door(d):
     add(f'D_LK{d}A', 'SMA', 'M7', X(22), ROW_FLY, r0, {'1': f'LK{d}_NO', '2': f'LK{d}_DRET'})
     add(f'D_LK{d}B', 'SMA', 'M7', X(30), ROW_FLY, r0, {'1': f'LK{d}_NC', '2': f'LK{d}_DRET'})
     # WET/DRY selector: caps on 1-2 + 3-4 = WET (board 12 V on COM, diodes to GND)
-    add(f'J_WD{d}', 'HDR2x2', f'WET/DRY {d}', X(43) - (0 if left else 2.54), ROW_RLY - 8.5, 0,
-        {'1': f'LKPWR{d}', '2': f'{k}_COM', '3': f'LK{d}_DRET', '4': 'GND'})
+    add(f'J_WD{d}A', 'HDR2', f'WET/DRY {d} power', X(42), ROW_RLY - 9.5, 0,
+        {'1': f'LKPWR{d}', '2': f'{k}_COM'})
+    add(f'J_WD{d}B', 'HDR2', f'WET/DRY {d} diodes', X(47.08), ROW_RLY - 9.5, 0,
+        {'1': f'LK{d}_DRET', '2': 'GND'})
     add(f'F_LK{d}', 'F1812', 'PTC 1.5A', X(38), ROW_FLY - 2.5, r0,
         {'1': '+12VF', '2': f'LKPWR{d}'})
-    silk('WET=CAPS ON', X(44.3), ROW_RLY - 12.6, 0.7)
-    silk('DRY=CAPS OFF', X(44.3), ROW_RLY - 11.3, 0.7)
+    silk('WET: BOTH CAPS ON', X(44.54), ROW_RLY - 13.8, 0.7)
+    silk('DRY: BOTH CAPS OFF', X(44.54), ROW_RLY - 12.6, 0.7)
     # bidirectional contact protection, works in WET and DRY, AC or DC
     add(f'TVS_C{d}A', 'SMB', 'SMBJ40CA', X(42), ROW_RLY - 1.0, r0,
         {'1': f'{k}_COM', '2': f'LK{d}_NO'})
@@ -413,6 +427,8 @@ def door(d):
         add(f'D_{name}', 'SOD123', '1N4148W', X(10.5), row, r0,
             {'1': f'{name}_A', '2': f'{name}_T'})
         add(f'R_{name}', 'R805', '2.2k', X(16), row, r0, {'1': '+12VF', '2': f'{name}_A'})
+        add(f'R_{name}SH', 'R603', '1k', X(10.5), row - 2.3, r0,
+            {'1': f'{name}_A', '2': f'{name}_T'})
         dip(f'U_{name}', 'DIP4', 'LTV-817', 26.5, row,
             {'1': f'{name}_A', '2': f'{name}_T', '3': 'GND', '4': onet})
         add(f'RP_{name}', 'R603', '10k', X(31), row, r0, {'1': '+3V3', '2': onet})
@@ -425,7 +441,7 @@ door(2)
 # side so both use the opto output net names.
 _ren = {'W_D1D0': 'D1D0_O', 'W_D1D1': 'D1D1_O', 'W_D2D0': 'D2D0_O', 'W_D2D1': 'D2D1_O'}
 for _c in COMPONENTS:
-    if _c[0] == 'U2':
+    if _c[0] in ('J_SKT1', 'J_SKT2'):
         for _p, _n in list(_c[6].items()):
             if _n in _ren:
                 _c[6][_p] = _ren[_n]
@@ -528,7 +544,7 @@ grid([
 # 3.3 V for the W5500 from the 5 V rail
 add('U_LDO', 'SOT223', 'AMS1117-3.3', 124.5, 20.3, 0, {'1': 'GND', '2': '+3V3E', '3': '+5V'})
 add('C_LDI', 'C805', '10uF', 131.6, 18.0, 0, {'1': '+5V', '2': 'GND'})
-add('C_LDO', 'C805', '10uF', 131.6, 21.5, 0, {'1': '+3V3E', '2': 'GND'})
+add('C_LDO', 'TANT_B', '22uF 10V tantalum', 131.6, 21.5, 0, {'1': '+3V3E', '2': 'GND'})
 FIXED = False
 
 # ======================================== shift rev C layout below the strip
