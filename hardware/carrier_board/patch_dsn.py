@@ -55,7 +55,7 @@ extra = f'''    (class pwr {' '.join(PWR)}
         (use_via Via[0-1]_900:450_um)
       )
       (rule
-        (width 2000)
+        (width 1500)
         (clearance 300)
       )
     )
@@ -84,4 +84,4 @@ while True:
 txt = txt[:k+1] + '\n' + extra.rstrip('\n') + txt[k+1:]
 
 open(DSN, 'w').write(txt)
-print('DSN patched: default 250um/150um, pwr 1000um, lock 2000um')
+print('DSN patched: default 250um/150um, pwr 1000um, lock 1500um')
