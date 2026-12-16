@@ -1,0 +1,4 @@
+H1	M3	MountingHole_3.2mm_M3_Pad_Via
+H2	M3	MountingHole_3.2mm_M3_Pad_Via
+H3	M3	MountingHole_3.2mm_M3_Pad_Via
+H4	M3	MountingHole_3.2mm_M3_Pad_Via

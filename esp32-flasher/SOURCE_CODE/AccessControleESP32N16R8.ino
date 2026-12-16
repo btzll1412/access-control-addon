@@ -31,7 +31,7 @@
 // ===============================================================
 // VERSION & PSRAM SUPPORT
 // ===============================================================
-#define FIRMWARE_VERSION "3.4.0"
+#define FIRMWARE_VERSION "3.4.1"
 
 // PSRAM Allocator for large JSON documents
 struct PSRAMAllocator {
@@ -79,6 +79,7 @@ struct PSRAMAllocator {
 // Configured INPUT_PULLDOWN so boards wired without the carrier read "no alarm".
 #define FIRE_SENSE_PIN      21
 #define FIRE_DEBOUNCE_MS    500
+#define REX_DEBOUNCE_MS     50
 
 // ✅ EMERGENCY MODE CONSTANTS - MUST BE DEFINED FIRST!
 #define EMERGENCY_NONE      0
@@ -3529,9 +3530,17 @@ void loop() {
     }
 
     // REX buttons - non-blocking debounce
+    // A press must read LOW continuously for REX_DEBOUNCE_MS, so a noise spike
+    // on a long REX cable cannot unlock the door.
     static unsigned long lastRexPress[2] = {0, 0};
+    static unsigned long rexLowSince[2] = {0, 0};
     for (int r = 0; r < 2; r++) {
-        if (digitalRead(doors[r].rexPin) == LOW && (now - lastRexPress[r] > 1000)) {
+        if (digitalRead(doors[r].rexPin) != LOW) {
+            rexLowSince[r] = 0;
+            continue;
+        }
+        if (rexLowSince[r] == 0) rexLowSince[r] = now;
+        if (now - rexLowSince[r] >= REX_DEBOUNCE_MS && (now - lastRexPress[r] > 1000)) {
             lastRexPress[r] = now;
             addLiveLog("🚪 REX button pressed - Door " + String(r + 1));
             unlockDoor(r + 1);
