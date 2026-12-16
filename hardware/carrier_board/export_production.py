@@ -55,7 +55,7 @@ def gerbers():
         shutil.rmtree(GERBER_DIR)
     os.makedirs(GERBER_DIR)
     subprocess.run(['kicad-cli', 'pcb', 'export', 'gerbers', PCB,
-                    '--layers', LAYERS, '--subtract-soldermask',
+                    '--layers', LAYERS, '--subtract-soldermask', '--no-x2',
                     '-o', GERBER_DIR + '/'], check=True)
     subprocess.run(['kicad-cli', 'pcb', 'export', 'drill', PCB,
                     '--format', 'excellon', '--drill-origin', 'absolute',

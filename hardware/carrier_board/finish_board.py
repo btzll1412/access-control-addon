@@ -113,6 +113,36 @@ def import_ses(board):
     print(f'imported {ntracks} track segments, {nvias} vias')
 
 
+
+def add_manual_routes(board):
+    """Tracks from manual_routes.py for links the autorouter left open."""
+    from manual_routes import MANUAL
+    layers = {'F.Cu': pcbnew.F_Cu, 'B.Cu': pcbnew.B_Cu}
+    for netname, polylines in MANUAL:
+        net = board.FindNet(netname)
+        assert net, f'manual route: unknown net {netname}'
+        prev_layer = None
+        for layer, pts in polylines:
+            if prev_layer is not None and prev_layer != layer:
+                v = pcbnew.PCB_VIA(board)
+                v.SetPosition(pcbnew.VECTOR2I(int(mm(pts[0][0])), int(mm(pts[0][1]))))
+                v.SetWidth(int(mm(0.6)))
+                v.SetDrill(int(mm(0.3)))
+                v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                v.SetNet(net)
+                board.Add(v)
+            for a, b in zip(pts, pts[1:]):
+                t = pcbnew.PCB_TRACK(board)
+                t.SetStart(pcbnew.VECTOR2I(int(mm(a[0])), int(mm(a[1]))))
+                t.SetEnd(pcbnew.VECTOR2I(int(mm(b[0])), int(mm(b[1]))))
+                t.SetLayer(layers[layer])
+                t.SetWidth(int(mm(0.25)))
+                t.SetNet(net)
+                board.Add(t)
+            prev_layer = layer
+    print(f'manual routes: {len(MANUAL)} net(s)')
+
+
 def main():
     board = pcbnew.LoadBoard(PCB)
     # match the routing rules (patch_dsn.py): 0.25 mm tracks, 0.15 mm clearance
@@ -120,6 +150,7 @@ def main():
     nc.SetClearance(int(mm(0.15)))
     nc.SetTrackWidth(int(mm(0.25)))
     import_ses(board)
+    add_manual_routes(board)
 
     gnd = board.FindNet('GND')
     assert gnd, 'GND net missing'

@@ -1,115 +1,51 @@
 ** Drc report for /home/user/access-control-addon/hardware/carrier_board/build/carrier_board.kicad_pcb **
-** Created on 2026-12-16 15:10:33 **
+** Created on 2026-12-16 15:13:41 **
 
 ** Found 499 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(42.9627 mm, 27.5225 mm): Line on F.Silkscreen
+    @(43.2000 mm, 27.7700 mm): Reference 'R_IKA'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(9.0000 mm, 39.5700 mm): Reference 'R1'
+    @(7.5150 mm, 39.2350 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(8.3962 mm, 37.1700 mm): Line on F.Silkscreen
+    @(9.0000 mm, 37.0700 mm): Reference 'LED1'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(8.3962 mm, 30.6700 mm): Line on F.Silkscreen
+    @(10.6000 mm, 30.8200 mm): Reference 'F_INB'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(43.2000 mm, 34.2700 mm): Reference 'R_IKB'
+    @(42.9627 mm, 34.0225 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(9.2000 mm, 134.8200 mm): PCB Text 'DOOR' on F.Silkscreen
     @(13.4900 mm, 133.3500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
+    @(27.2627 mm, 133.2225 mm): Line on F.Silkscreen
+    @(27.5000 mm, 133.0000 mm): Reference 'D_DOOR1'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
     @(27.5000 mm, 120.5000 mm): Reference 'D_REX1'
     @(27.2627 mm, 120.7225 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(27.5000 mm, 133.0000 mm): Reference 'D_DOOR1'
-    @(27.2627 mm, 133.2225 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(88.6627 mm, 9.5225 mm): Line on F.Silkscreen
-    @(88.9000 mm, 9.5700 mm): Reference 'R_ACT'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(88.9000 mm, 7.5700 mm): Reference 'R_TRN'
-    @(88.6627 mm, 7.5225 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(82.0627 mm, 3.5225 mm): Line on F.Silkscreen
-    @(82.3000 mm, 3.5700 mm): Reference 'R_TTN'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(85.3627 mm, 3.5225 mm): Line on F.Silkscreen
-    @(85.6000 mm, 3.5700 mm): Reference 'R_TCT'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(85.6000 mm, 5.5700 mm): Reference 'C_RXN'
-    @(85.3627 mm, 5.5225 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(88.9000 mm, 3.5700 mm): Reference 'C_TCT'
-    @(88.6627 mm, 3.5225 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(88.7594 mm, 5.5100 mm): Line on F.Silkscreen
-    @(88.9000 mm, 5.5700 mm): Reference 'R_RXP'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(85.6000 mm, 9.5700 mm): Reference 'R_LNK'
-    @(85.3627 mm, 9.5225 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(85.4594 mm, 7.5100 mm): Line on F.Silkscreen
-    @(85.6000 mm, 7.5700 mm): Reference 'R_TRP'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(82.3000 mm, 7.5700 mm): Reference 'R_RXN'
-    @(82.1594 mm, 7.5100 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(82.0627 mm, 5.5225 mm): Line on F.Silkscreen
-    @(82.3000 mm, 5.5700 mm): Reference 'C_RXP'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(82.0627 mm, 9.5225 mm): Line on F.Silkscreen
-    @(82.3000 mm, 9.5700 mm): Reference 'C_RCT'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(55.3400 mm, 104.1500 mm): Line on F.Silkscreen
-    @(59.0000 mm, 104.5000 mm): Reference 'TVS_C1B'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(55.3400 mm, 105.3500 mm): Line on F.Silkscreen
-    @(55.0000 mm, 109.3500 mm): Reference 'F_LK1'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(55.3400 mm, 109.6500 mm): Line on F.Silkscreen
-    @(55.0000 mm, 109.3500 mm): Reference 'F_LK1'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(60.6700 mm, 75.3300 mm): Line on F.Silkscreen
-    @(59.0000 mm, 75.5700 mm): Reference 'C_WB11'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(62.0000 mm, 75.3300 mm): Line on F.Silkscreen
-    @(59.0000 mm, 75.5700 mm): Reference 'C_WB11'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(41.9900 mm, 92.6500 mm): Line on F.Silkscreen
-    @(39.5000 mm, 92.6700 mm): Reference 'R_Q_R11S'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(39.5000 mm, 92.6700 mm): Reference 'R_Q_R11S'
-    @(41.9900 mm, 89.3500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(39.5000 mm, 92.5600 mm): Line on F.Silkscreen
-    @(39.5000 mm, 92.6700 mm): Reference 'R_Q_R11S'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(39.5000 mm, 92.6700 mm): Reference 'R_Q_R11S'
-    @(39.5000 mm, 92.5600 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
+    @(21.5000 mm, 92.6700 mm): Reference 'R_Q_R10S'
     @(21.5000 mm, 92.5600 mm): Line on F.Silkscreen
-    @(21.5000 mm, 92.6700 mm): Reference 'R_Q_R10S'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
+    @(21.5000 mm, 92.6700 mm): Reference 'R_Q_R10S'
     @(21.5000 mm, 92.5600 mm): Line on F.Silkscreen
-    @(21.5000 mm, 92.6700 mm): Reference 'R_Q_R10S'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(21.5000 mm, 92.6700 mm): Reference 'R_Q_R10S'
     @(23.9900 mm, 89.3500 mm): Line on F.Silkscreen
+    @(21.5000 mm, 92.6700 mm): Reference 'R_Q_R10S'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(21.5000 mm, 92.6700 mm): Reference 'R_Q_R10S'
@@ -120,44 +56,164 @@
     @(46.0000 mm, 102.0600 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(43.2000 mm, 34.2700 mm): Reference 'R_IKB'
-    @(42.9627 mm, 34.0225 mm): Line on F.Silkscreen
+    @(59.0000 mm, 104.5000 mm): Reference 'TVS_C1B'
+    @(55.3400 mm, 104.1500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(42.9627 mm, 27.5225 mm): Line on F.Silkscreen
-    @(43.2000 mm, 27.7700 mm): Reference 'R_IKA'
+    @(55.0000 mm, 109.3500 mm): Reference 'F_LK1'
+    @(55.3400 mm, 105.3500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(8.3962 mm, 30.6700 mm): Line on F.Silkscreen
-    @(10.6000 mm, 30.8200 mm): Reference 'F_INB'
+    @(55.0000 mm, 109.3500 mm): Reference 'F_LK1'
+    @(55.3400 mm, 109.6500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(8.3962 mm, 37.1700 mm): Line on F.Silkscreen
-    @(9.0000 mm, 37.0700 mm): Reference 'LED1'
+    @(60.6700 mm, 75.3300 mm): Line on F.Silkscreen
+    @(59.0000 mm, 75.5700 mm): Reference 'C_WB11'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(7.5150 mm, 39.2350 mm): Line on F.Silkscreen
-    @(9.0000 mm, 39.5700 mm): Reference 'R1'
+    @(39.5000 mm, 92.5600 mm): Line on F.Silkscreen
+    @(39.5000 mm, 92.6700 mm): Reference 'R_Q_R11S'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(146.8600 mm, 123.5000 mm): Line on F.Silkscreen
-    @(144.5000 mm, 121.6300 mm): Reference 'R_REX2SH'
+    @(39.5000 mm, 92.5600 mm): Line on F.Silkscreen
+    @(39.5000 mm, 92.6700 mm): Reference 'R_Q_R11S'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(136.6000 mm, 95.2000 mm): Line on F.Silkscreen
+    @(41.9900 mm, 89.3500 mm): Line on F.Silkscreen
+    @(39.5000 mm, 92.6700 mm): Reference 'R_Q_R11S'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(39.5000 mm, 92.6700 mm): Reference 'R_Q_R11S'
+    @(41.9900 mm, 92.6500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(59.0000 mm, 75.5700 mm): Reference 'C_WB11'
+    @(62.0000 mm, 75.3300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
     @(150.5000 mm, 95.5300 mm): Reference 'R_Q_R20S'
+    @(136.6000 mm, 95.2000 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(144.5000 mm, 121.6300 mm): Reference 'R_REX2SH'
-    @(146.8600 mm, 121.5000 mm): Line on F.Silkscreen
+    @(104.1594 mm, 16.1100 mm): Line on F.Silkscreen
+    @(104.3000 mm, 16.1700 mm): Reference 'C_AVB'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(104.1594 mm, 18.1100 mm): Line on F.Silkscreen
+    @(104.3000 mm, 18.1700 mm): Reference 'C_AV2'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(82.3000 mm, 5.5700 mm): Reference 'C_RXP'
+    @(82.0627 mm, 5.5225 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(82.3000 mm, 9.5700 mm): Reference 'C_RCT'
+    @(82.0627 mm, 9.5225 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(88.6627 mm, 7.5225 mm): Line on F.Silkscreen
+    @(88.9000 mm, 7.5700 mm): Reference 'R_TRN'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(88.9000 mm, 9.5700 mm): Reference 'R_ACT'
+    @(88.6627 mm, 9.5225 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(82.1594 mm, 7.5100 mm): Line on F.Silkscreen
+    @(82.3000 mm, 7.5700 mm): Reference 'R_RXN'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(85.4594 mm, 7.5100 mm): Line on F.Silkscreen
+    @(85.6000 mm, 7.5700 mm): Reference 'R_TRP'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(85.6000 mm, 9.5700 mm): Reference 'R_LNK'
+    @(85.3627 mm, 9.5225 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(104.3000 mm, 14.1700 mm): Reference 'C_VDB'
+    @(104.0627 mm, 14.1225 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(107.6000 mm, 16.1700 mm): Reference 'C_AV1'
+    @(107.4372 mm, 16.1100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(107.4594 mm, 18.1100 mm): Line on F.Silkscreen
+    @(107.6000 mm, 18.1700 mm): Reference 'C_AV3'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(85.6000 mm, 3.5700 mm): Reference 'R_TCT'
+    @(85.3627 mm, 3.5225 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(85.3627 mm, 5.5225 mm): Line on F.Silkscreen
+    @(85.6000 mm, 5.5700 mm): Reference 'C_RXN'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(82.3000 mm, 3.5700 mm): Reference 'R_TTN'
+    @(82.0627 mm, 3.5225 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(88.9000 mm, 5.5700 mm): Reference 'R_RXP'
+    @(88.7594 mm, 5.5100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(88.6627 mm, 3.5225 mm): Line on F.Silkscreen
+    @(88.9000 mm, 3.5700 mm): Reference 'C_TCT'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(113.0000 mm, 105.0000 mm): Reference 'TVS_C2A'
+    @(116.6600 mm, 105.3500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(162.8000 mm, 134.8200 mm): PCB Text 'DOOR' on F.Silkscreen
     @(158.5100 mm, 136.6500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
+    @(146.8600 mm, 123.5000 mm): Line on F.Silkscreen
+    @(144.5000 mm, 121.6300 mm): Reference 'R_REX2SH'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(146.8600 mm, 121.5000 mm): Line on F.Silkscreen
+    @(144.5000 mm, 121.6300 mm): Reference 'R_REX2SH'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
     @(144.5000 mm, 134.1300 mm): Reference 'R_DOOR2SH'
     @(146.8600 mm, 134.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(104.3000 mm, 6.1700 mm): Reference 'C_XI'
+    @(104.0000 mm, 5.8500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(104.0000 mm, 5.8500 mm): Line on F.Silkscreen
+    @(107.6000 mm, 6.1700 mm): Reference 'C_XO'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(104.1594 mm, 8.1100 mm): Line on F.Silkscreen
+    @(104.3000 mm, 8.1700 mm): Reference 'R_XO'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(107.6000 mm, 12.1700 mm): Reference 'C_VD'
+    @(107.3627 mm, 12.1225 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(107.6000 mm, 14.1700 mm): Reference 'FB_A'
+    @(107.4594 mm, 14.1100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(107.3627 mm, 10.1225 mm): Line on F.Silkscreen
+    @(107.6000 mm, 10.1700 mm): Reference 'R_PINT'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(104.3000 mm, 10.1700 mm): Reference 'R_PCS'
+    @(104.0627 mm, 10.1225 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(104.0627 mm, 12.1225 mm): Line on F.Silkscreen
+    @(104.3000 mm, 12.1700 mm): Reference 'R_PRST'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(131.6000 mm, 19.1500 mm): Reference 'C_LDO'
@@ -172,157 +228,56 @@
     @(139.1000 mm, 57.7000 mm): Reference 'K4'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(146.9000 mm, 93.8000 mm): Reference 'K2'
-    @(144.5000 mm, 93.5000 mm): Reference 'TVS_Q_R20'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
     @(124.0000 mm, 43.5000 mm): Reference 'D3'
     @(123.6500 mm, 47.0100 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(116.0000 mm, 54.0000 mm): Reference 'TVS_FB'
-    @(112.3400 mm, 54.1500 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(124.0000 mm, 52.5700 mm): Reference 'R4'
     @(122.5150 mm, 52.2350 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(113.0000 mm, 105.0000 mm): Reference 'TVS_C2A'
-    @(116.6600 mm, 105.3500 mm): Line on F.Silkscreen
+    @(144.5000 mm, 93.5000 mm): Reference 'TVS_Q_R20'
+    @(146.9000 mm, 93.8000 mm): Reference 'K2'
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
-    @(107.6000 mm, 16.1700 mm): Reference 'C_AV1'
-    @(107.4372 mm, 16.1100 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(107.4594 mm, 18.1100 mm): Line on F.Silkscreen
-    @(107.6000 mm, 18.1700 mm): Reference 'C_AV3'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(107.6000 mm, 14.1700 mm): Reference 'FB_A'
-    @(107.4594 mm, 14.1100 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(104.3000 mm, 18.1700 mm): Reference 'C_AV2'
-    @(104.1594 mm, 18.1100 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(104.3000 mm, 12.1700 mm): Reference 'R_PRST'
-    @(104.0627 mm, 12.1225 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(104.0627 mm, 14.1225 mm): Line on F.Silkscreen
-    @(104.3000 mm, 14.1700 mm): Reference 'C_VDB'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(104.1594 mm, 16.1100 mm): Line on F.Silkscreen
-    @(104.3000 mm, 16.1700 mm): Reference 'C_AVB'
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(104.3000 mm, 8.1700 mm): Reference 'R_XO'
-    @(104.1594 mm, 8.1100 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(104.3000 mm, 6.1700 mm): Reference 'C_XI'
-    @(104.0000 mm, 5.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(104.3000 mm, 10.1700 mm): Reference 'R_PCS'
-    @(104.0627 mm, 10.1225 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(107.6000 mm, 6.1700 mm): Reference 'C_XO'
-    @(104.0000 mm, 5.8500 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(107.6000 mm, 10.1700 mm): Reference 'R_PINT'
-    @(107.3627 mm, 10.1225 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(107.3627 mm, 12.1225 mm): Line on F.Silkscreen
-    @(107.6000 mm, 12.1700 mm): Reference 'C_VD'
+    @(112.3400 mm, 54.1500 mm): Line on F.Silkscreen
+    @(116.0000 mm, 54.0000 mm): Reference 'TVS_FB'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(65.8000 mm, 77.8000 mm): PCB Text '3V3 GND IO47 IO48' on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(85.6000 mm, 9.5700 mm): Reference 'R_LNK'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(107.6000 mm, 8.1700 mm): Reference 'R_XF'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(27.5000 mm, 120.5000 mm): Reference 'D_REX1'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(107.6000 mm, 10.1700 mm): Reference 'R_PINT'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(144.5000 mm, 134.1300 mm): Reference 'R_DOOR2SH'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(104.3000 mm, 8.1700 mm): Reference 'R_XO'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(107.6000 mm, 16.1700 mm): Reference 'C_AV1'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(82.3000 mm, 7.5700 mm): Reference 'R_RXN'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(27.5000 mm, 133.0000 mm): Reference 'D_DOOR1'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(107.6000 mm, 12.1700 mm): Reference 'C_VD'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(9.0000 mm, 37.0700 mm): Reference 'LED1'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(104.3000 mm, 18.1700 mm): Reference 'C_AV2'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(21.5000 mm, 92.6700 mm): Reference 'R_Q_R10S'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(82.3000 mm, 3.5700 mm): Reference 'R_TTN'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(17.0000 mm, 63.5000 mm): Reference 'TVS_W10'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(43.2000 mm, 34.2700 mm): Reference 'R_IKB'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(104.3000 mm, 12.1700 mm): Reference 'R_PRST'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(85.6000 mm, 7.5700 mm): Reference 'R_TRP'
+    @(82.3000 mm, 5.5700 mm): Reference 'C_RXP'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(104.3000 mm, 14.1700 mm): Reference 'C_VDB'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
+    @(107.6000 mm, 8.1700 mm): Reference 'R_XF'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(107.6000 mm, 16.1700 mm): Reference 'C_AV1'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(27.5000 mm, 133.0000 mm): Reference 'D_DOOR1'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
     @(104.3000 mm, 16.1700 mm): Reference 'C_AVB'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(82.3000 mm, 5.5700 mm): Reference 'C_RXP'
+    @(17.0000 mm, 63.5000 mm): Reference 'TVS_W10'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(85.6000 mm, 5.5700 mm): Reference 'C_RXN'
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; Severity: warning
-    @(104.3000 mm, 10.1700 mm): Reference 'R_PCS'
+    @(88.9000 mm, 5.5700 mm): Reference 'R_RXP'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(82.3000 mm, 9.5700 mm): Reference 'C_RCT'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(88.9000 mm, 7.5700 mm): Reference 'R_TRN'
+    @(144.5000 mm, 121.6300 mm): Reference 'R_REX2SH'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(88.9000 mm, 3.5700 mm): Reference 'C_TCT'
+    @(107.6000 mm, 12.1700 mm): Reference 'C_VD'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(85.6000 mm, 3.5700 mm): Reference 'R_TCT'
@@ -331,35 +286,76 @@
     @(107.6000 mm, 18.1700 mm): Reference 'C_AV3'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(144.5000 mm, 121.6300 mm): Reference 'R_REX2SH'
+    @(107.6000 mm, 10.1700 mm): Reference 'R_PINT'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(150.5000 mm, 95.5300 mm): Reference 'R_Q_R20S'
+    @(43.2000 mm, 34.2700 mm): Reference 'R_IKB'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(88.9000 mm, 9.5700 mm): Reference 'R_ACT'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(131.6000 mm, 19.1500 mm): Reference 'C_LDO'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
+    @(85.6000 mm, 5.5700 mm): Reference 'C_RXN'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(104.3000 mm, 8.1700 mm): Reference 'R_XO'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(88.9000 mm, 7.5700 mm): Reference 'R_TRN'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(104.3000 mm, 10.1700 mm): Reference 'R_PCS'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(150.5000 mm, 95.5300 mm): Reference 'R_Q_R20S'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(82.3000 mm, 7.5700 mm): Reference 'R_RXN'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(82.3000 mm, 3.5700 mm): Reference 'R_TTN'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(104.3000 mm, 18.1700 mm): Reference 'C_AV2'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
     @(39.5000 mm, 92.6700 mm): Reference 'R_Q_R11S'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(107.6000 mm, 14.1700 mm): Reference 'FB_A'
+    @(88.9000 mm, 3.5700 mm): Reference 'C_TCT'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(43.2000 mm, 27.7700 mm): Reference 'R_IKA'
+    @(144.5000 mm, 134.1300 mm): Reference 'R_DOOR2SH'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(104.3000 mm, 12.1700 mm): Reference 'R_PRST'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(85.6000 mm, 7.5700 mm): Reference 'R_TRP'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
     @(113.0000 mm, 110.5000 mm): Reference 'TVS_C2B'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(88.9000 mm, 5.5700 mm): Reference 'R_RXP'
+    @(9.0000 mm, 37.0700 mm): Reference 'LED1'
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; Severity: warning
-    @(88.9000 mm, 9.5700 mm): Reference 'R_ACT'
-[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
-    Local override; Severity: error
-    @(0.5000 mm, 0.5000 mm): Zone [GND] on F.Cu
-    @(131.0400 mm, 123.7000 mm): PTH pad 3 [GND] of U_REX2
+    @(27.5000 mm, 120.5000 mm): Reference 'D_REX1'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(85.6000 mm, 9.5700 mm): Reference 'R_LNK'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(43.2000 mm, 27.7700 mm): Reference 'R_IKA'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(107.6000 mm, 14.1700 mm): Reference 'FB_A'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(21.5000 mm, 92.6700 mm): Reference 'R_Q_R10S'
 [starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
     Local override; Severity: error
     @(0.5000 mm, 0.5000 mm): Zone [GND] on F.Cu
@@ -367,322 +363,200 @@
 [starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
     Local override; Severity: error
     @(0.5000 mm, 0.5000 mm): Zone [GND] on F.Cu
+    @(131.0400 mm, 123.7000 mm): PTH pad 3 [GND] of U_REX2
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(0.5000 mm, 0.5000 mm): Zone [GND] on F.Cu
     @(107.9200 mm, 96.0400 mm): PTH pad 2 [GND] of J_WD2B
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(110.4600 mm, 89.2000 mm): PCB Text 'WET: BOTH CAPS ON' on F.Silkscreen
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(61.5400 mm, 89.2000 mm): PCB Text 'WET: BOTH CAPS ON' on F.Silkscreen
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
     @(61.5400 mm, 90.4000 mm): PCB Text 'DRY: BOTH CAPS OFF' on F.Silkscreen
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
+    @(61.5400 mm, 89.2000 mm): PCB Text 'WET: BOTH CAPS ON' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(110.4600 mm, 89.2000 mm): PCB Text 'WET: BOTH CAPS ON' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
     @(110.4600 mm, 90.4000 mm): PCB Text 'DRY: BOTH CAPS OFF' on F.Silkscreen
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(133.0000 mm, 117.0000 mm): Reference 'D_LK2A'
+    @(82.3000 mm, 5.5700 mm): Reference 'C_RXP'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(45.8300 mm, 71.0100 mm): Reference 'U_W10'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(155.0000 mm, 125.0000 mm): Reference 'TVS_REX2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(64.0000 mm, 57.0700 mm): Reference 'R5'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(99.9000 mm, 20.9700 mm): Reference 'C_1V2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(10.6000 mm, 24.3200 mm): Reference 'F_INA'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(146.9000 mm, 93.8000 mm): Reference 'K2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(35.5000 mm, 25.6000 mm): Reference 'U_IDA'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(45.8300 mm, 127.5100 mm): Reference 'U_REX1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(107.6000 mm, 6.1700 mm): Reference 'C_XO'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(118.0000 mm, 78.4300 mm): Reference 'R_WP21'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(149.0000 mm, 78.4300 mm): Reference 'C_W21'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(82.0000 mm, 41.0700 mm): Reference 'C5'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(85.6000 mm, 9.5700 mm): Reference 'R_LNK'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(86.0000 mm, 52.5700 mm): Reference 'LED_F'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(27.5000 mm, 88.5000 mm): Reference 'TVS_Q_R10'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(155.0000 mm, 93.9300 mm): Reference 'R_Q_R20P'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(22.5000 mm, 133.5700 mm): Reference 'C_DOOR1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(104.0700 mm, 45.0000 mm): Reference 'R_Q7P'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(124.0000 mm, 43.5000 mm): Reference 'D3'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(107.6000 mm, 8.1700 mm): Reference 'R_XF'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(131.6000 mm, 16.3200 mm): Reference 'C_LDI'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(27.5000 mm, 120.5000 mm): Reference 'D_REX1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(17.0000 mm, 88.0700 mm): Reference 'R_Q_R10B'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(28.5000 mm, 59.0000 mm): Reference 'TVS_RD1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(47.0000 mm, 112.0000 mm): Reference 'D_LK1B'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(48.5000 mm, 75.3500 mm): Reference 'R_WA11'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(139.0000 mm, 136.6500 mm): Reference 'R_DOOR2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(48.0000 mm, 121.0700 mm): Reference 'RP_REX1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(126.0000 mm, 98.1000 mm): Reference 'Q_K2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(107.6000 mm, 10.1700 mm): Reference 'R_PINT'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(144.5000 mm, 134.1300 mm): Reference 'R_DOOR2SH'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(104.3000 mm, 8.1700 mm): Reference 'R_XO'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(149.5000 mm, 136.4300 mm): Reference 'C_DOOR2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(88.9000 mm, 1.5700 mm): Reference 'R_TTP'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(138.0000 mm, 79.0000 mm): Reference 'D_W21'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(113.0000 mm, 105.0000 mm): Reference 'TVS_C2A'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(86.0000 mm, 55.5700 mm): Reference 'R_FL'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(107.6000 mm, 16.1700 mm): Reference 'C_AV1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(80.0000 mm, 59.0700 mm): Reference 'R_FB'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(41.0000 mm, 100.5700 mm): Reference 'R_K1P'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(59.0000 mm, 75.5700 mm): Reference 'C_WB11'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(126.5000 mm, 93.5000 mm): Reference 'TVS_Q_R21'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(17.0000 mm, 91.0700 mm): Reference 'R_Q_R10P'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(126.1700 mm, 71.0100 mm): Reference 'U_W20'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(82.3000 mm, 7.5700 mm): Reference 'R_RXN'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(138.0000 mm, 68.0000 mm): Reference 'D_W20'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(125.0000 mm, 117.0000 mm): Reference 'D_LK2B'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(39.5000 mm, 88.6000 mm): Reference 'Q_R11'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(97.0000 mm, 6.1500 mm): Reference 'U_ETH'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(27.5000 mm, 118.7700 mm): Reference 'R_REX1SH'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(22.5000 mm, 121.0700 mm): Reference 'C_REX1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(52.0000 mm, 100.5700 mm): Reference 'R_K1L'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(123.5000 mm, 78.6500 mm): Reference 'R_WA21'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(20.0000 mm, 38.2000 mm): Reference 'C1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(96.2000 mm, 18.0700 mm): Reference 'C_AV5'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(103.0000 mm, 48.1000 mm): Reference 'Q7'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(41.0000 mm, 97.5700 mm): Reference 'R_K1B'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(124.0000 mm, 136.4300 mm): Reference 'RP_DOOR2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(10.6000 mm, 30.8200 mm): Reference 'F_INB'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(116.0000 mm, 54.0000 mm): Reference 'TVS_FB'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(39.0000 mm, 112.0000 mm): Reference 'D_LK1A'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(46.0000 mm, 98.1000 mm): Reference 'Q_K1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(139.1000 mm, 57.7000 mm): Reference 'K4'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(99.9000 mm, 18.0700 mm): Reference 'C_AV6'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(23.0000 mm, 64.5700 mm): Reference 'C_W10'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(27.5000 mm, 133.0000 mm): Reference 'D_DOOR1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(111.3500 mm, 21.0000 mm): Reference 'F_FL'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(17.0000 mm, 132.5000 mm): Reference 'TVS_DOOR1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(144.5000 mm, 93.5000 mm): Reference 'TVS_Q_R20'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(17.0000 mm, 74.5000 mm): Reference 'TVS_W11'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(113.0000 mm, 67.4300 mm): Reference 'C_WB20'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(149.5000 mm, 123.9300 mm): Reference 'C_REX2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(52.0000 mm, 104.0000 mm): Reference 'D_F1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(123.5000 mm, 67.6500 mm): Reference 'R_WA20'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(56.0000 mm, 26.3500 mm): Reference 'U1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(107.6000 mm, 12.1700 mm): Reference 'C_VD'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(33.0000 mm, 120.8500 mm): Reference 'R_REX1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(52.0000 mm, 97.5700 mm): Reference 'LED_K1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(9.0000 mm, 37.0700 mm): Reference 'LED1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(59.0000 mm, 104.5000 mm): Reference 'TVS_C1B'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(86.0000 mm, 27.7000 mm): Reference 'C3'
+    @(104.3000 mm, 14.1700 mm): Reference 'C_VDB'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
     @(126.1700 mm, 127.5100 mm): Reference 'U_REX2'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(137.0000 mm, 93.9300 mm): Reference 'R_Q_R21P'
+    @(27.5000 mm, 118.7700 mm): Reference 'R_REX1SH'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(101.0700 mm, 45.0000 mm): Reference 'R_Q7B'
+    @(35.0000 mm, 88.0700 mm): Reference 'R_Q_R11B'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(104.3000 mm, 18.1700 mm): Reference 'C_AV2'
+    @(107.6000 mm, 8.1700 mm): Reference 'R_XF'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(87.0000 mm, 41.0700 mm): Reference 'LED2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(138.0000 mm, 79.0000 mm): Reference 'D_W21'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(88.9000 mm, 1.5700 mm): Reference 'R_TTP'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(35.5000 mm, 32.1000 mm): Reference 'U_IDB'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(9.0000 mm, 39.5700 mm): Reference 'R1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(22.5000 mm, 121.0700 mm): Reference 'C_REX1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(107.6000 mm, 16.1700 mm): Reference 'C_AV1'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
     @(120.0000 mm, 103.4300 mm): Reference 'R_K2L'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(45.5000 mm, 88.5000 mm): Reference 'TVS_Q_R11'
+    @(120.0000 mm, 100.4300 mm): Reference 'LED_K2'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(155.0000 mm, 68.5000 mm): Reference 'TVS_W20'
+    @(126.0000 mm, 98.1000 mm): Reference 'Q_K2'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(92.5000 mm, 18.0700 mm): Reference 'C_AV4'
+    @(43.2000 mm, 25.5700 mm): Reference 'R_IAA'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(21.5000 mm, 92.6700 mm): Reference 'R_Q_R10S'
+    @(23.0000 mm, 64.5700 mm): Reference 'C_W10'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(28.0000 mm, 24.6000 mm): Reference 'Q_IDA'
+    @(101.0700 mm, 45.0000 mm): Reference 'R_Q7B'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(54.0000 mm, 75.5700 mm): Reference 'R_WP11'
+    @(82.0000 mm, 41.0700 mm): Reference 'C5'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(45.8300 mm, 127.5100 mm): Reference 'U_REX1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(155.0000 mm, 125.0000 mm): Reference 'TVS_REX2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(46.0000 mm, 102.5000 mm): Reference 'D_K1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(59.0000 mm, 75.5700 mm): Reference 'C_WB11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(52.0000 mm, 97.5700 mm): Reference 'LED_K1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(17.0000 mm, 91.0700 mm): Reference 'R_Q_R10P'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(27.5000 mm, 133.0000 mm): Reference 'D_DOOR1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(55.0000 mm, 41.5000 mm): Reference 'D2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(104.3000 mm, 16.1700 mm): Reference 'C_AVB'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(155.0000 mm, 90.9300 mm): Reference 'R_Q_R20B'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(34.0000 mm, 39.7000 mm): Reference 'C2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(17.0000 mm, 63.5000 mm): Reference 'TVS_W10'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(113.0000 mm, 105.0000 mm): Reference 'TVS_C2A'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
     @(104.3000 mm, 6.1700 mm): Reference 'C_XI'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(20.0000 mm, 31.5000 mm): Reference 'TVS_INB'
+    @(149.5000 mm, 136.4300 mm): Reference 'C_DOOR2'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(28.0000 mm, 75.3500 mm): Reference 'R_WS11'
+    @(86.0000 mm, 27.7000 mm): Reference 'C3'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(144.5000 mm, 137.0000 mm): Reference 'D_DOOR2'
+    @(86.0000 mm, 52.5700 mm): Reference 'LED_F'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(82.3000 mm, 3.5700 mm): Reference 'R_TTN'
+    @(96.2000 mm, 20.7200 mm): Reference 'C_TOC'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(151.0000 mm, 64.1500 mm): Reference 'F_RD2'
+    @(17.0000 mm, 88.0700 mm): Reference 'R_Q_R10B'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(85.6000 mm, 1.5700 mm): Reference 'R_TXN'
+    @(21.5000 mm, 88.6000 mm): Reference 'Q_R10'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(17.0000 mm, 63.5000 mm): Reference 'TVS_W10'
+    @(131.0000 mm, 107.4300 mm): Reference 'R_F2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(28.0000 mm, 24.6000 mm): Reference 'Q_IDA'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(117.0000 mm, 114.6500 mm): Reference 'F_LK2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(99.9000 mm, 20.9700 mm): Reference 'C_1V2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(137.0000 mm, 90.9300 mm): Reference 'R_Q_R21B'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(149.0000 mm, 67.4300 mm): Reference 'C_W20'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(56.0000 mm, 26.3500 mm): Reference 'U1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(41.0000 mm, 97.5700 mm): Reference 'R_K1B'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(133.0000 mm, 117.0000 mm): Reference 'D_LK2A'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(113.0000 mm, 67.4300 mm): Reference 'C_WB20'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(88.9000 mm, 5.5700 mm): Reference 'R_RXP'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(124.0000 mm, 123.9300 mm): Reference 'RP_REX2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(71.8100 mm, 51.6700 mm): Reference 'U11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(27.5000 mm, 88.5000 mm): Reference 'TVS_Q_R10'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(123.5000 mm, 67.6500 mm): Reference 'R_WA20'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(124.0000 mm, 52.5700 mm): Reference 'R4'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(132.5000 mm, 88.6000 mm): Reference 'Q_R21'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(45.8300 mm, 82.0100 mm): Reference 'U_W11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(126.1700 mm, 82.0100 mm): Reference 'U_W21'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
     @(144.5000 mm, 124.5000 mm): Reference 'D_REX2'
@@ -691,622 +565,607 @@
     @(64.0000 mm, 53.3500 mm): Reference 'R3'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(28.0000 mm, 31.1000 mm): Reference 'Q_IDB'
+    @(59.0000 mm, 99.0000 mm): Reference 'TVS_C1A'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(43.2000 mm, 34.2700 mm): Reference 'R_IKB'
+    @(54.0000 mm, 75.5700 mm): Reference 'R_WP11'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(104.3000 mm, 12.1700 mm): Reference 'R_PRST'
+    @(20.0000 mm, 38.2000 mm): Reference 'C1'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(85.6000 mm, 7.5700 mm): Reference 'R_TRP'
+    @(104.0700 mm, 45.0000 mm): Reference 'R_Q7P'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(82.3000 mm, 1.5700 mm): Reference 'R_TXP'
+    @(137.0000 mm, 93.9300 mm): Reference 'R_Q_R21P'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(139.0000 mm, 124.1500 mm): Reference 'R_REX2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(43.2000 mm, 32.0700 mm): Reference 'R_IAB'
+    @(17.0000 mm, 132.5000 mm): Reference 'TVS_DOOR1'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
     @(155.0000 mm, 79.5000 mm): Reference 'TVS_W21'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(131.0000 mm, 107.4300 mm): Reference 'R_F2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(104.3000 mm, 14.1700 mm): Reference 'C_VDB'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(35.0000 mm, 91.0700 mm): Reference 'R_Q_R11P'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(41.0000 mm, 104.5700 mm): Reference 'R_F1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(46.0000 mm, 102.5000 mm): Reference 'D_K1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(144.0000 mm, 78.6500 mm): Reference 'R_WS21'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(104.3000 mm, 16.1700 mm): Reference 'C_AVB'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(59.0000 mm, 99.0000 mm): Reference 'TVS_C1A'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(25.1000 mm, 112.2000 mm): Reference 'K1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(35.0000 mm, 88.0700 mm): Reference 'R_Q_R11B'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(82.3000 mm, 5.5700 mm): Reference 'C_RXP'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(113.0000 mm, 78.4300 mm): Reference 'C_WB21'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(59.0000 mm, 64.5700 mm): Reference 'C_WB10'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(21.5000 mm, 88.6000 mm): Reference 'Q_R10'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(85.6000 mm, 5.5700 mm): Reference 'C_RXN'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(126.1700 mm, 82.0100 mm): Reference 'U_W21'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(104.3000 mm, 10.1700 mm): Reference 'R_PCS'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
     @(82.3000 mm, 9.5700 mm): Reference 'C_RCT'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(45.8300 mm, 140.0100 mm): Reference 'U_DOOR1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(88.9000 mm, 7.5700 mm): Reference 'R_TRN'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(126.1700 mm, 140.0100 mm): Reference 'U_DOOR2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(39.8000 mm, 26.5700 mm): Reference 'C_IDA'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(71.8100 mm, 51.6700 mm): Reference 'U11'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(118.0000 mm, 67.4300 mm): Reference 'R_WP20'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(34.0000 mm, 75.0000 mm): Reference 'D_W11'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(155.0000 mm, 90.9300 mm): Reference 'R_Q_R20B'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(88.9000 mm, 3.5700 mm): Reference 'C_TCT'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(124.0000 mm, 52.5700 mm): Reference 'R4'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(9.0000 mm, 39.5700 mm): Reference 'R1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(124.0000 mm, 50.0700 mm): Reference 'LED3'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(48.5000 mm, 64.3500 mm): Reference 'R_WA10'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(85.6000 mm, 3.5700 mm): Reference 'R_TCT'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(96.2000 mm, 20.7200 mm): Reference 'C_TOC'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(132.5000 mm, 95.5300 mm): Reference 'R_Q_R21S'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(107.6000 mm, 18.1700 mm): Reference 'C_AV3'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(124.0000 mm, 123.9300 mm): Reference 'RP_REX2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(126.0000 mm, 106.5000 mm): Reference 'D_K2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(124.5000 mm, 15.8000 mm): Reference 'U_LDO'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(35.5000 mm, 32.1000 mm): Reference 'U_IDB'
+    @(125.0000 mm, 117.0000 mm): Reference 'D_LK2B'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
     @(144.5000 mm, 121.6300 mm): Reference 'R_REX2SH'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(45.8300 mm, 82.0100 mm): Reference 'U_W11'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(34.0000 mm, 39.7000 mm): Reference 'C2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(150.5000 mm, 88.6000 mm): Reference 'Q_R20'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(150.5000 mm, 95.5300 mm): Reference 'R_Q_R20S'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(43.2000 mm, 25.5700 mm): Reference 'R_IAA'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(48.0000 mm, 133.5700 mm): Reference 'RP_DOOR1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(17.0000 mm, 120.0000 mm): Reference 'TVS_REX1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(143.5000 mm, 64.0000 mm): Reference 'TVS_RD2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(39.8000 mm, 33.0700 mm): Reference 'C_IDB'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(132.5000 mm, 88.6000 mm): Reference 'Q_R21'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(144.0000 mm, 67.6500 mm): Reference 'R_WS20'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(120.0000 mm, 108.0000 mm): Reference 'D_F2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(21.0000 mm, 58.8500 mm): Reference 'F_RD1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(119.5000 mm, 43.5000 mm): Reference 'TVS9'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(149.0000 mm, 67.4300 mm): Reference 'C_W20'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(54.0000 mm, 64.5700 mm): Reference 'R_WP10'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(131.0000 mm, 100.4300 mm): Reference 'R_K2B'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(117.0000 mm, 114.6500 mm): Reference 'F_LK2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(101.8000 mm, 25.8000 mm): Reference 'BZ1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(55.0000 mm, 109.3500 mm): Reference 'F_LK1'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(58.4000 mm, 21.3500 mm): Reference 'C_SH'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(131.6000 mm, 19.1500 mm): Reference 'C_LDO'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(39.5000 mm, 92.6700 mm): Reference 'R_Q_R11S'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(107.6000 mm, 14.1700 mm): Reference 'FB_A'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(55.0000 mm, 41.5000 mm): Reference 'D2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(91.5000 mm, 41.0700 mm): Reference 'R2'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(20.0000 mm, 25.0000 mm): Reference 'TVS_INA'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
-    @(97.0000 mm, 45.0000 mm): Reference 'D4'
-[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
-    Rule: board setup constraints silk text height; Severity: warning
     @(80.0000 mm, 53.6000 mm): Reference 'Q_F'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(80.0000 mm, 50.5700 mm): Reference 'R_FE'
+    @(126.5000 mm, 93.5000 mm): Reference 'TVS_Q_R21'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(131.0000 mm, 103.4300 mm): Reference 'R_K2P'
+    @(107.6000 mm, 12.1700 mm): Reference 'C_VD'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(39.0000 mm, 112.0000 mm): Reference 'D_LK1A'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(86.0000 mm, 55.5700 mm): Reference 'R_FL'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(85.6000 mm, 3.5700 mm): Reference 'R_TCT'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(107.6000 mm, 18.1700 mm): Reference 'C_AV3'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
     @(116.0000 mm, 49.0000 mm): Reference 'TVS_FA'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(92.5000 mm, 20.9700 mm): Reference 'R_EXR'
+    @(99.9000 mm, 18.0700 mm): Reference 'C_AV6'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(23.0000 mm, 75.5700 mm): Reference 'C_W11'
+    @(34.0000 mm, 75.0000 mm): Reference 'D_W11'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(33.0000 mm, 133.3500 mm): Reference 'R_DOOR1'
+    @(59.0000 mm, 64.5700 mm): Reference 'C_WB10'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(28.0000 mm, 64.3500 mm): Reference 'R_WS10'
+    @(39.8000 mm, 26.5700 mm): Reference 'C_IDA'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(120.0000 mm, 100.4300 mm): Reference 'LED_K2'
+    @(107.6000 mm, 6.1700 mm): Reference 'C_XO'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(27.5000 mm, 131.2700 mm): Reference 'R_DOOR1SH'
+    @(107.6000 mm, 10.1700 mm): Reference 'R_PINT'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(43.2000 mm, 27.7700 mm): Reference 'R_IKA'
+    @(43.2000 mm, 34.2700 mm): Reference 'R_IKB'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(113.0000 mm, 110.5000 mm): Reference 'TVS_C2B'
+    @(150.5000 mm, 88.6000 mm): Reference 'Q_R20'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(46.0000 mm, 40.5700 mm): Reference 'C4'
+    @(88.9000 mm, 9.5700 mm): Reference 'R_ACT'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(137.0000 mm, 90.9300 mm): Reference 'R_Q_R21B'
+    @(35.0000 mm, 91.0700 mm): Reference 'R_Q_R11P'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(131.6000 mm, 19.1500 mm): Reference 'C_LDO'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(17.0000 mm, 74.5000 mm): Reference 'TVS_W11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(85.6000 mm, 5.5700 mm): Reference 'C_RXN'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(139.0000 mm, 124.1500 mm): Reference 'R_REX2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(124.0000 mm, 43.5000 mm): Reference 'D3'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(10.6000 mm, 24.3200 mm): Reference 'F_INA'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(104.3000 mm, 8.1700 mm): Reference 'R_XO'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(88.9000 mm, 7.5700 mm): Reference 'R_TRN'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(104.3000 mm, 10.1700 mm): Reference 'R_PCS'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(35.5000 mm, 25.6000 mm): Reference 'U_IDA'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(150.5000 mm, 95.5300 mm): Reference 'R_Q_R20S'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(132.5000 mm, 95.5300 mm): Reference 'R_Q_R21S'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(39.5000 mm, 88.6000 mm): Reference 'Q_R11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(80.0000 mm, 50.5700 mm): Reference 'R_FE'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(48.0000 mm, 133.5700 mm): Reference 'RP_DOOR1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(41.0000 mm, 104.5700 mm): Reference 'R_F1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(55.0000 mm, 109.3500 mm): Reference 'F_LK1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(139.0000 mm, 136.6500 mm): Reference 'R_DOOR2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(82.3000 mm, 7.5700 mm): Reference 'R_RXN'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(21.0000 mm, 58.8500 mm): Reference 'F_RD1'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
     @(106.0000 mm, 1.7500 mm): Reference 'Y_ETH'
 [text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
     Rule: board setup constraints silk text height; Severity: warning
-    @(87.0000 mm, 41.0700 mm): Reference 'LED2'
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(133.0000 mm, 114.5000 mm): Footprint D_LK2A
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(62.0000 mm, 74.0000 mm): Footprint J_SP
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(43.5000 mm, 67.2000 mm): Footprint U_W10
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(155.0000 mm, 122.5000 mm): Footprint TVS_REX2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(64.0000 mm, 58.5000 mm): Footprint R5
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(99.9000 mm, 22.4000 mm): Footprint C_1V2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(10.6000 mm, 28.0000 mm): Footprint F_INA
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(155.0000 mm, 103.0000 mm): Footprint K2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(35.5000 mm, 28.0000 mm): Footprint U_IDA
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(5.0000 mm, 152.0000 mm): Footprint H3
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(43.5000 mm, 123.7000 mm): Footprint U_REX1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(107.6000 mm, 7.6000 mm): Footprint C_XO
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(118.0000 mm, 77.0000 mm): Footprint R_WP21
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(149.0000 mm, 77.0000 mm): Footprint C_W21
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(82.0000 mm, 42.5000 mm): Footprint C5
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(85.6000 mm, 11.0000 mm): Footprint R_LNK
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(86.0000 mm, 54.0000 mm): Footprint LED_F
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(27.5000 mm, 91.0000 mm): Footprint TVS_Q_R10
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(155.0000 mm, 92.5000 mm): Footprint R_Q_R20P
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(22.5000 mm, 135.0000 mm): Footprint C_DOOR1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(105.5000 mm, 45.0000 mm): Footprint R_Q7P
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(97.4300 mm, 93.6400 mm): Footprint J_SKT2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(126.0000 mm, 43.5000 mm): Footprint D3
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(107.6000 mm, 9.6000 mm): Footprint R_XF
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(131.6000 mm, 18.0000 mm): Footprint C_LDI
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(27.5000 mm, 122.5000 mm): Footprint D_REX1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(17.0000 mm, 89.5000 mm): Footprint R_Q_R10B
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(75.0000 mm, 18.8000 mm): Footprint J_ETH
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(28.5000 mm, 61.5000 mm): Footprint TVS_RD1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(47.0000 mm, 114.5000 mm): Footprint D_LK1B
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(43.5800 mm, 4.6000 mm): Footprint J_PB
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(48.5000 mm, 77.0000 mm): Footprint R_WA11
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(139.0000 mm, 135.0000 mm): Footprint R_DOOR2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(48.0000 mm, 122.5000 mm): Footprint RP_REX1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(126.0000 mm, 100.5000 mm): Footprint Q_K2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(107.6000 mm, 11.6000 mm): Footprint R_PINT
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(144.5000 mm, 132.7000 mm): Footprint R_DOOR2SH
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(104.3000 mm, 9.6000 mm): Footprint R_XO
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(113.0000 mm, 93.5000 mm): Footprint J_WD2A
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(149.5000 mm, 135.0000 mm): Footprint C_DOOR2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(88.9000 mm, 3.0000 mm): Footprint R_TTP
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(138.0000 mm, 77.0000 mm): Footprint D_W21
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(113.0000 mm, 102.0000 mm): Footprint TVS_C2A
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(86.0000 mm, 57.0000 mm): Footprint R_FL
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(107.6000 mm, 17.6000 mm): Footprint C_AV1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(80.0000 mm, 60.5000 mm): Footprint R_FB
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(41.0000 mm, 102.0000 mm): Footprint R_K1P
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(59.0000 mm, 77.0000 mm): Footprint C_WB11
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(126.5000 mm, 91.0000 mm): Footprint TVS_Q_R21
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(17.0000 mm, 92.5000 mm): Footprint R_Q_R10P
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(128.5000 mm, 74.8200 mm): Footprint U_W20
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(82.3000 mm, 9.0000 mm): Footprint R_RXN
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(138.0000 mm, 66.0000 mm): Footprint D_W20
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(125.0000 mm, 114.5000 mm): Footprint D_LK2B
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(39.5000 mm, 91.0000 mm): Footprint Q_R11
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(97.0000 mm, 12.0000 mm): Footprint U_ETH
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(27.5000 mm, 120.2000 mm): Footprint R_REX1SH
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(22.5000 mm, 122.5000 mm): Footprint C_REX1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(52.0000 mm, 102.0000 mm): Footprint R_K1L
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(123.5000 mm, 77.0000 mm): Footprint R_WA21
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(20.0000 mm, 44.5000 mm): Footprint C1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(96.2000 mm, 19.5000 mm): Footprint C_AV5
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(103.0000 mm, 50.5000 mm): Footprint Q7
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(41.0000 mm, 99.0000 mm): Footprint R_K1B
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(124.0000 mm, 135.0000 mm): Footprint RP_DOOR2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(10.6000 mm, 34.5000 mm): Footprint F_INB
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(116.0000 mm, 57.0000 mm): Footprint TVS_FB
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(39.0000 mm, 114.5000 mm): Footprint D_LK1A
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(46.0000 mm, 100.5000 mm): Footprint Q_K1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(131.0000 mm, 48.5000 mm): Footprint K4
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(99.9000 mm, 19.5000 mm): Footprint C_AV6
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(23.0000 mm, 66.0000 mm): Footprint C_W10
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(27.5000 mm, 135.0000 mm): Footprint D_DOOR1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(114.0000 mm, 21.0000 mm): Footprint F_FL
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(17.0000 mm, 135.0000 mm): Footprint TVS_DOOR1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(144.5000 mm, 91.0000 mm): Footprint TVS_Q_R20
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(118.0000 mm, 4.6000 mm): Footprint J2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(17.0000 mm, 77.0000 mm): Footprint TVS_W11
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(113.0000 mm, 66.0000 mm): Footprint C_WB20
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(149.5000 mm, 122.5000 mm): Footprint C_REX2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(52.0000 mm, 106.0000 mm): Footprint D_F1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(123.5000 mm, 66.0000 mm): Footprint R_WA20
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(56.0000 mm, 33.0000 mm): Footprint U1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(167.4000 mm, 126.8200 mm): Footprint J_REX2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(5.0000 mm, 5.0000 mm): Footprint H1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(107.6000 mm, 13.6000 mm): Footprint C_VD
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(33.0000 mm, 122.5000 mm): Footprint R_REX1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(52.0000 mm, 99.0000 mm): Footprint LED_K1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(9.0000 mm, 38.5000 mm): Footprint LED1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(59.0000 mm, 107.5000 mm): Footprint TVS_C1B
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(86.0000 mm, 33.0000 mm): Footprint C3
+    @(97.0000 mm, 45.0000 mm): Reference 'D4'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(151.0000 mm, 64.1500 mm): Reference 'F_RD2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(59.0000 mm, 104.5000 mm): Reference 'TVS_C1B'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(34.0000 mm, 64.0000 mm): Reference 'D_W10'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(20.0000 mm, 31.5000 mm): Reference 'TVS_INB'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(25.1000 mm, 112.2000 mm): Reference 'K1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(82.3000 mm, 3.5700 mm): Reference 'R_TTN'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(124.5000 mm, 15.8000 mm): Reference 'U_LDO'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(116.0000 mm, 54.0000 mm): Reference 'TVS_FB'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(104.3000 mm, 18.1700 mm): Reference 'C_AV2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(113.0000 mm, 78.4300 mm): Reference 'C_WB21'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(46.0000 mm, 98.1000 mm): Reference 'Q_K1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(144.5000 mm, 93.5000 mm): Reference 'TVS_Q_R20'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(39.5000 mm, 92.6700 mm): Reference 'R_Q_R11S'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(88.9000 mm, 3.5700 mm): Reference 'C_TCT'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(155.0000 mm, 68.5000 mm): Reference 'TVS_W20'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(143.5000 mm, 64.0000 mm): Reference 'TVS_RD2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(43.2000 mm, 32.0700 mm): Reference 'R_IAB'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(126.1700 mm, 71.0100 mm): Reference 'U_W20'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(39.8000 mm, 33.0700 mm): Reference 'C_IDB'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(120.0000 mm, 108.0000 mm): Reference 'D_F2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(45.8300 mm, 140.0100 mm): Reference 'U_DOOR1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(155.0000 mm, 93.9300 mm): Reference 'R_Q_R20P'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(28.0000 mm, 64.3500 mm): Reference 'R_WS10'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(82.3000 mm, 1.5700 mm): Reference 'R_TXP'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(91.5000 mm, 41.0700 mm): Reference 'R2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(28.0000 mm, 75.3500 mm): Reference 'R_WS11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(149.0000 mm, 78.4300 mm): Reference 'C_W21'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(47.0000 mm, 112.0000 mm): Reference 'D_LK1B'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(96.2000 mm, 18.0700 mm): Reference 'C_AV5'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(48.5000 mm, 75.3500 mm): Reference 'R_WA11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(144.5000 mm, 134.1300 mm): Reference 'R_DOOR2SH'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(119.5000 mm, 43.5000 mm): Reference 'TVS9'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(97.0000 mm, 6.1500 mm): Reference 'U_ETH'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(92.5000 mm, 20.9700 mm): Reference 'R_EXR'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(126.0000 mm, 106.5000 mm): Reference 'D_K2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(104.3000 mm, 12.1700 mm): Reference 'R_PRST'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(71.0000 mm, 26.6000 mm): Reference 'L1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(85.6000 mm, 7.5700 mm): Reference 'R_TRP'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(54.0000 mm, 64.5700 mm): Reference 'R_WP10'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(113.0000 mm, 110.5000 mm): Reference 'TVS_C2B'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(41.0000 mm, 100.5700 mm): Reference 'R_K1P'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(33.0000 mm, 133.3500 mm): Reference 'R_DOOR1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(118.0000 mm, 78.4300 mm): Reference 'R_WP21'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(28.0000 mm, 31.1000 mm): Reference 'Q_IDB'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(9.0000 mm, 37.0700 mm): Reference 'LED1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(28.5000 mm, 59.0000 mm): Reference 'TVS_RD1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(131.6000 mm, 16.3200 mm): Reference 'C_LDI'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(52.0000 mm, 100.5700 mm): Reference 'R_K1L'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(27.5000 mm, 120.5000 mm): Reference 'D_REX1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(138.0000 mm, 68.0000 mm): Reference 'D_W20'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(155.0000 mm, 137.5000 mm): Reference 'TVS_DOOR2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(111.3500 mm, 21.0000 mm): Reference 'F_FL'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(10.6000 mm, 30.8200 mm): Reference 'F_INB'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(80.0000 mm, 59.0700 mm): Reference 'R_FB'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(23.0000 mm, 75.5700 mm): Reference 'C_W11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(45.8300 mm, 71.0100 mm): Reference 'U_W10'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(126.1700 mm, 140.0100 mm): Reference 'U_DOOR2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(92.5000 mm, 18.0700 mm): Reference 'C_AV4'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(146.9000 mm, 93.8000 mm): Reference 'K2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(85.6000 mm, 9.5700 mm): Reference 'R_LNK'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(27.5000 mm, 131.2700 mm): Reference 'R_DOOR1SH'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(48.5000 mm, 64.3500 mm): Reference 'R_WA10'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(101.8000 mm, 25.8000 mm): Reference 'BZ1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(43.2000 mm, 27.7700 mm): Reference 'R_IKA'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(131.0000 mm, 100.4300 mm): Reference 'R_K2B'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(118.0000 mm, 67.4300 mm): Reference 'R_WP20'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(124.0000 mm, 136.4300 mm): Reference 'RP_DOOR2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(144.0000 mm, 78.6500 mm): Reference 'R_WS21'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(107.6000 mm, 14.1700 mm): Reference 'FB_A'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(58.4000 mm, 21.3500 mm): Reference 'C_SH'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(103.0000 mm, 48.1000 mm): Reference 'Q7'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(144.5000 mm, 137.0000 mm): Reference 'D_DOOR2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(64.0000 mm, 57.0700 mm): Reference 'R5'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(22.5000 mm, 133.5700 mm): Reference 'C_DOOR1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(45.5000 mm, 88.5000 mm): Reference 'TVS_Q_R11'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(131.0000 mm, 103.4300 mm): Reference 'R_K2P'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(52.0000 mm, 104.0000 mm): Reference 'D_F1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(139.1000 mm, 57.7000 mm): Reference 'K4'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(21.5000 mm, 92.6700 mm): Reference 'R_Q_R10S'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(149.5000 mm, 123.9300 mm): Reference 'C_REX2'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(85.6000 mm, 1.5700 mm): Reference 'R_TXN'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(46.0000 mm, 40.5700 mm): Reference 'C4'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(17.0000 mm, 120.0000 mm): Reference 'TVS_REX1'
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(144.0000 mm, 67.6500 mm): Reference 'R_WS20'
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(82.3000 mm, 7.0000 mm): Footprint C_RXP
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(104.3000 mm, 15.6000 mm): Footprint C_VDB
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(128.5000 mm, 131.3200 mm): Footprint U_REX2
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(137.0000 mm, 92.5000 mm): Footprint R_Q_R21P
+    @(27.5000 mm, 120.2000 mm): Footprint R_REX1SH
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(102.5000 mm, 45.0000 mm): Footprint R_Q7B
+    @(18.0800 mm, 4.6000 mm): Footprint J_PA
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(104.3000 mm, 19.6000 mm): Footprint C_AV2
+    @(35.0000 mm, 89.5000 mm): Footprint R_Q_R11B
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(107.6000 mm, 9.6000 mm): Footprint R_XF
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(87.0000 mm, 42.5000 mm): Footprint LED2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(138.0000 mm, 77.0000 mm): Footprint D_W21
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(88.9000 mm, 3.0000 mm): Footprint R_TTP
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(35.5000 mm, 34.5000 mm): Footprint U_IDB
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(9.0000 mm, 41.0000 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(22.5000 mm, 122.5000 mm): Footprint C_REX1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(107.6000 mm, 17.6000 mm): Footprint C_AV1
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(120.0000 mm, 102.0000 mm): Footprint R_K2L
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(45.5000 mm, 91.0000 mm): Footprint TVS_Q_R11
+    @(120.0000 mm, 99.0000 mm): Footprint LED_K2
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(155.0000 mm, 66.0000 mm): Footprint TVS_W20
+    @(126.0000 mm, 100.5000 mm): Footprint Q_K2
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(92.5000 mm, 19.5000 mm): Footprint C_AV4
+    @(43.2000 mm, 27.0000 mm): Footprint R_IAA
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(21.5000 mm, 94.1000 mm): Footprint R_Q_R10S
+    @(23.0000 mm, 66.0000 mm): Footprint C_W10
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(28.0000 mm, 28.0000 mm): Footprint Q_IDA
+    @(102.5000 mm, 45.0000 mm): Footprint R_Q7B
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(54.0000 mm, 77.0000 mm): Footprint R_WP11
+    @(82.0000 mm, 42.5000 mm): Footprint C5
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(167.0000 mm, 152.0000 mm): Footprint H4
+    @(43.5000 mm, 123.7000 mm): Footprint U_REX1
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(104.3000 mm, 7.6000 mm): Footprint C_XI
+    @(118.0000 mm, 4.6000 mm): Footprint J2
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(20.0000 mm, 34.5000 mm): Footprint TVS_INB
+    @(155.0000 mm, 122.5000 mm): Footprint TVS_REX2
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(28.0000 mm, 77.0000 mm): Footprint R_WS11
+    @(46.0000 mm, 104.5000 mm): Footprint D_K1
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(144.5000 mm, 135.0000 mm): Footprint D_DOOR2
+    @(59.0000 mm, 77.0000 mm): Footprint C_WB11
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(82.3000 mm, 5.0000 mm): Footprint R_TTN
+    @(52.0000 mm, 99.0000 mm): Footprint LED_K1
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(167.4000 mm, 113.7400 mm): Footprint J_LK2
+    @(17.0000 mm, 92.5000 mm): Footprint R_Q_R10P
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(151.0000 mm, 61.5000 mm): Footprint F_RD2
+    @(27.5000 mm, 135.0000 mm): Footprint D_DOOR1
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(64.0800 mm, 93.5000 mm): Footprint J_WD1B
+    @(55.0000 mm, 44.0000 mm): Footprint D2
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(85.6000 mm, 3.0000 mm): Footprint R_TXN
+    @(167.0000 mm, 5.0000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(104.3000 mm, 17.6000 mm): Footprint C_AVB
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(155.0000 mm, 89.5000 mm): Footprint R_Q_R20B
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(34.0000 mm, 45.0000 mm): Footprint C2
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(17.0000 mm, 66.0000 mm): Footprint TVS_W10
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(74.5700 mm, 93.6400 mm): Footprint J_SKT1
+    @(113.0000 mm, 102.0000 mm): Footprint TVS_C2A
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(104.3000 mm, 7.6000 mm): Footprint C_XI
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(149.5000 mm, 135.0000 mm): Footprint C_DOOR2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(86.0000 mm, 33.0000 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(86.0000 mm, 54.0000 mm): Footprint LED_F
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(96.2000 mm, 22.4000 mm): Footprint C_TOC
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(17.0000 mm, 89.5000 mm): Footprint R_Q_R10B
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(21.5000 mm, 91.0000 mm): Footprint Q_R10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(131.0000 mm, 106.0000 mm): Footprint R_F2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(28.0000 mm, 28.0000 mm): Footprint Q_IDA
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(117.0000 mm, 112.0000 mm): Footprint F_LK2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(99.9000 mm, 22.4000 mm): Footprint C_1V2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(137.0000 mm, 89.5000 mm): Footprint R_Q_R21B
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(149.0000 mm, 66.0000 mm): Footprint C_W20
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(56.0000 mm, 33.0000 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(167.0000 mm, 152.0000 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(41.0000 mm, 99.0000 mm): Footprint R_K1B
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(133.0000 mm, 114.5000 mm): Footprint D_LK2A
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(113.0000 mm, 66.0000 mm): Footprint C_WB20
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(88.9000 mm, 7.0000 mm): Footprint R_RXP
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(4.6000 mm, 134.8200 mm): Footprint J_DOOR1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(124.0000 mm, 122.5000 mm): Footprint RP_REX2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(68.0000 mm, 54.0000 mm): Footprint U11
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(27.5000 mm, 91.0000 mm): Footprint TVS_Q_R10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(4.6000 mm, 98.5000 mm): Footprint J_LK1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(123.5000 mm, 66.0000 mm): Footprint R_WA20
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(124.0000 mm, 54.0000 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(132.5000 mm, 91.0000 mm): Footprint Q_R21
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.0000 mm, 18.8000 mm): Footprint J_ETH
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(43.5000 mm, 78.2000 mm): Footprint U_W11
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(128.5000 mm, 85.8200 mm): Footprint U_W21
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(113.0000 mm, 93.5000 mm): Footprint J_WD2A
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(144.5000 mm, 122.5000 mm): Footprint D_REX2
@@ -1315,259 +1174,396 @@
     @(64.0000 mm, 55.0000 mm): Footprint R3
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(28.0000 mm, 34.5000 mm): Footprint Q_IDB
+    @(59.0000 mm, 102.0000 mm): Footprint TVS_C1A
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(43.2000 mm, 35.7000 mm): Footprint R_IKB
+    @(54.0000 mm, 77.0000 mm): Footprint R_WP11
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(104.3000 mm, 13.6000 mm): Footprint R_PRST
+    @(20.0000 mm, 44.5000 mm): Footprint C1
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(85.6000 mm, 9.0000 mm): Footprint R_TRP
+    @(105.5000 mm, 45.0000 mm): Footprint R_Q7P
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(82.3000 mm, 3.0000 mm): Footprint R_TXP
+    @(137.0000 mm, 92.5000 mm): Footprint R_Q_R21P
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(139.0000 mm, 122.5000 mm): Footprint R_REX2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(43.2000 mm, 33.5000 mm): Footprint R_IAB
+    @(17.0000 mm, 135.0000 mm): Footprint TVS_DOOR1
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(155.0000 mm, 77.0000 mm): Footprint TVS_W21
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(131.0000 mm, 106.0000 mm): Footprint R_F2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(104.3000 mm, 15.6000 mm): Footprint C_VDB
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(35.0000 mm, 92.5000 mm): Footprint R_Q_R11P
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(41.0000 mm, 106.0000 mm): Footprint R_F1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(167.4000 mm, 90.4000 mm): Footprint J_RDR2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(46.0000 mm, 104.5000 mm): Footprint D_K1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(144.0000 mm, 77.0000 mm): Footprint R_WS21
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(104.3000 mm, 17.6000 mm): Footprint C_AVB
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(59.0000 mm, 102.0000 mm): Footprint TVS_C1A
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(17.0000 mm, 103.0000 mm): Footprint K1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(35.0000 mm, 89.5000 mm): Footprint R_Q_R11B
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(167.4000 mm, 139.9000 mm): Footprint J_DOOR2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(82.3000 mm, 7.0000 mm): Footprint C_RXP
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(113.0000 mm, 77.0000 mm): Footprint C_WB21
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(59.0000 mm, 93.5000 mm): Footprint J_WD1A
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(59.0000 mm, 66.0000 mm): Footprint C_WB10
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(21.5000 mm, 91.0000 mm): Footprint Q_R10
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(85.6000 mm, 7.0000 mm): Footprint C_RXN
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(128.5000 mm, 85.8200 mm): Footprint U_W21
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(104.3000 mm, 11.6000 mm): Footprint R_PCS
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
     @(82.3000 mm, 11.0000 mm): Footprint C_RCT
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(43.5000 mm, 136.2000 mm): Footprint U_DOOR1
+    @(125.0000 mm, 114.5000 mm): Footprint D_LK2B
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(88.9000 mm, 9.0000 mm): Footprint R_TRN
+    @(74.5700 mm, 93.6400 mm): Footprint J_SKT1
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(128.5000 mm, 143.8200 mm): Footprint U_DOOR2
+    @(167.4000 mm, 126.8200 mm): Footprint J_REX2
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(39.8000 mm, 28.0000 mm): Footprint C_IDA
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(68.0000 mm, 54.0000 mm): Footprint U11
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(118.0000 mm, 66.0000 mm): Footprint R_WP20
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(34.0000 mm, 77.0000 mm): Footprint D_W11
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(155.0000 mm, 89.5000 mm): Footprint R_Q_R20B
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(88.9000 mm, 5.0000 mm): Footprint C_TCT
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(124.0000 mm, 54.0000 mm): Footprint R4
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(9.0000 mm, 41.0000 mm): Footprint R1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(124.0000 mm, 51.5000 mm): Footprint LED3
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(48.5000 mm, 66.0000 mm): Footprint R_WA10
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(85.6000 mm, 5.0000 mm): Footprint R_TCT
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(96.2000 mm, 22.4000 mm): Footprint C_TOC
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(4.6000 mm, 134.8200 mm): Footprint J_DOOR1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(132.5000 mm, 94.1000 mm): Footprint R_Q_R21S
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(54.0000 mm, 15.0000 mm): Footprint J_DCB
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(107.6000 mm, 19.6000 mm): Footprint C_AV3
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(124.0000 mm, 122.5000 mm): Footprint RP_REX2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(126.0000 mm, 104.5000 mm): Footprint D_K2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(124.5000 mm, 20.3000 mm): Footprint U_LDO
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(4.6000 mm, 65.0000 mm): Footprint J_RDR1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(35.5000 mm, 34.5000 mm): Footprint U_IDB
+    @(62.0000 mm, 74.0000 mm): Footprint J_SP
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(144.5000 mm, 120.2000 mm): Footprint R_REX2SH
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(43.5000 mm, 78.2000 mm): Footprint U_W11
+    @(140.0000 mm, 4.6000 mm): Footprint J5
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(34.0000 mm, 45.0000 mm): Footprint C2
+    @(167.4000 mm, 139.9000 mm): Footprint J_DOOR2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(80.0000 mm, 56.0000 mm): Footprint Q_F
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(126.5000 mm, 91.0000 mm): Footprint TVS_Q_R21
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(107.6000 mm, 13.6000 mm): Footprint C_VD
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(39.0000 mm, 114.5000 mm): Footprint D_LK1A
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(167.4000 mm, 113.7400 mm): Footprint J_LK2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(86.0000 mm, 57.0000 mm): Footprint R_FL
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(85.6000 mm, 5.0000 mm): Footprint R_TCT
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(107.6000 mm, 19.6000 mm): Footprint C_AV3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(116.0000 mm, 52.0000 mm): Footprint TVS_FA
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(99.9000 mm, 19.5000 mm): Footprint C_AV6
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(34.0000 mm, 77.0000 mm): Footprint D_W11
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(59.0000 mm, 66.0000 mm): Footprint C_WB10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(39.8000 mm, 28.0000 mm): Footprint C_IDA
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(107.6000 mm, 7.6000 mm): Footprint C_XO
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(107.6000 mm, 11.6000 mm): Footprint R_PINT
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(43.2000 mm, 35.7000 mm): Footprint R_IKB
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(150.5000 mm, 91.0000 mm): Footprint Q_R20
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(150.5000 mm, 94.1000 mm): Footprint R_Q_R20S
+    @(88.9000 mm, 11.0000 mm): Footprint R_ACT
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(167.0000 mm, 5.0000 mm): Footprint H2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(43.2000 mm, 27.0000 mm): Footprint R_IAA
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(48.0000 mm, 135.0000 mm): Footprint RP_DOOR1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(17.0000 mm, 122.5000 mm): Footprint TVS_REX1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(143.5000 mm, 61.5000 mm): Footprint TVS_RD2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(39.8000 mm, 34.5000 mm): Footprint C_IDB
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(132.5000 mm, 91.0000 mm): Footprint Q_R21
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(144.0000 mm, 66.0000 mm): Footprint R_WS20
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(120.0000 mm, 106.0000 mm): Footprint D_F2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(21.0000 mm, 61.5000 mm): Footprint F_RD1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(122.0000 mm, 43.5000 mm): Footprint TVS9
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(149.0000 mm, 66.0000 mm): Footprint C_W20
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(54.0000 mm, 66.0000 mm): Footprint R_WP10
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(131.0000 mm, 99.0000 mm): Footprint R_K2B
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(117.0000 mm, 112.0000 mm): Footprint F_LK2
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(98.0000 mm, 33.0000 mm): Footprint BZ1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(140.0000 mm, 4.6000 mm): Footprint J5
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(55.0000 mm, 112.0000 mm): Footprint F_LK1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(4.6000 mm, 121.7400 mm): Footprint J_REX1
-[lib_footprint_issues]: The current configuration does not include the library ''.
-    Local override; Severity: warning
-    @(58.4000 mm, 23.2000 mm): Footprint C_SH
+    @(35.0000 mm, 92.5000 mm): Footprint R_Q_R11P
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(131.6000 mm, 21.5000 mm): Footprint C_LDO
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
+    @(17.0000 mm, 77.0000 mm): Footprint TVS_W11
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(85.6000 mm, 7.0000 mm): Footprint C_RXN
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(139.0000 mm, 122.5000 mm): Footprint R_REX2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(126.0000 mm, 43.5000 mm): Footprint D3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(10.6000 mm, 28.0000 mm): Footprint F_INA
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(104.3000 mm, 9.6000 mm): Footprint R_XO
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(88.9000 mm, 9.0000 mm): Footprint R_TRN
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(104.3000 mm, 11.6000 mm): Footprint R_PCS
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(35.5000 mm, 28.0000 mm): Footprint U_IDA
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(150.5000 mm, 94.1000 mm): Footprint R_Q_R20S
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(132.5000 mm, 94.1000 mm): Footprint R_Q_R21S
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(39.5000 mm, 91.0000 mm): Footprint Q_R11
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(80.0000 mm, 52.0000 mm): Footprint R_FE
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(48.0000 mm, 135.0000 mm): Footprint RP_DOOR1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(41.0000 mm, 106.0000 mm): Footprint R_F1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(55.0000 mm, 112.0000 mm): Footprint F_LK1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(139.0000 mm, 135.0000 mm): Footprint R_DOOR2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(82.3000 mm, 9.0000 mm): Footprint R_RXN
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(21.0000 mm, 61.5000 mm): Footprint F_RD1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(5.0000 mm, 5.0000 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(106.0000 mm, 4.2000 mm): Footprint Y_ETH
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(99.0000 mm, 45.0000 mm): Footprint D4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(151.0000 mm, 61.5000 mm): Footprint F_RD2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(59.0000 mm, 107.5000 mm): Footprint TVS_C1B
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(34.0000 mm, 66.0000 mm): Footprint D_W10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(20.0000 mm, 34.5000 mm): Footprint TVS_INB
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(17.0000 mm, 103.0000 mm): Footprint K1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(82.3000 mm, 5.0000 mm): Footprint R_TTN
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(4.6000 mm, 65.0000 mm): Footprint J_RDR1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(124.5000 mm, 20.3000 mm): Footprint U_LDO
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(116.0000 mm, 57.0000 mm): Footprint TVS_FB
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(104.3000 mm, 19.6000 mm): Footprint C_AV2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(113.0000 mm, 77.0000 mm): Footprint C_WB21
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(46.0000 mm, 100.5000 mm): Footprint Q_K1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(28.5000 mm, 15.0000 mm): Footprint J_DCA
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(144.5000 mm, 91.0000 mm): Footprint TVS_Q_R20
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
     @(39.5000 mm, 94.1000 mm): Footprint R_Q_R11S
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(107.6000 mm, 15.6000 mm): Footprint FB_A
+    @(54.0000 mm, 15.0000 mm): Footprint J_DCB
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(55.0000 mm, 44.0000 mm): Footprint D2
+    @(88.9000 mm, 5.0000 mm): Footprint C_TCT
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(155.0000 mm, 66.0000 mm): Footprint TVS_W20
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(143.5000 mm, 61.5000 mm): Footprint TVS_RD2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(43.2000 mm, 33.5000 mm): Footprint R_IAB
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(128.5000 mm, 74.8200 mm): Footprint U_W20
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(39.8000 mm, 34.5000 mm): Footprint C_IDB
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(120.0000 mm, 106.0000 mm): Footprint D_F2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(43.5000 mm, 136.2000 mm): Footprint U_DOOR1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(155.0000 mm, 92.5000 mm): Footprint R_Q_R20P
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(28.0000 mm, 66.0000 mm): Footprint R_WS10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(82.3000 mm, 3.0000 mm): Footprint R_TXP
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(91.5000 mm, 42.5000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(28.0000 mm, 77.0000 mm): Footprint R_WS11
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(149.0000 mm, 77.0000 mm): Footprint C_W21
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(47.0000 mm, 114.5000 mm): Footprint D_LK1B
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(96.2000 mm, 19.5000 mm): Footprint C_AV5
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(48.5000 mm, 77.0000 mm): Footprint R_WA11
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(144.5000 mm, 132.7000 mm): Footprint R_DOOR2SH
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(122.0000 mm, 43.5000 mm): Footprint TVS9
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(97.0000 mm, 12.0000 mm): Footprint U_ETH
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(92.5000 mm, 22.4000 mm): Footprint R_EXR
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(126.0000 mm, 104.5000 mm): Footprint D_K2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(104.3000 mm, 13.6000 mm): Footprint R_PRST
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(4.6000 mm, 121.7400 mm): Footprint J_REX1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(71.0000 mm, 34.0000 mm): Footprint L1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(85.6000 mm, 9.0000 mm): Footprint R_TRP
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(54.0000 mm, 66.0000 mm): Footprint R_WP10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(113.0000 mm, 107.5000 mm): Footprint TVS_C2B
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(41.0000 mm, 102.0000 mm): Footprint R_K1P
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(43.5800 mm, 4.6000 mm): Footprint J_PB
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(33.0000 mm, 135.0000 mm): Footprint R_DOOR1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(59.0000 mm, 93.5000 mm): Footprint J_WD1A
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(118.0000 mm, 77.0000 mm): Footprint R_WP21
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(28.0000 mm, 34.5000 mm): Footprint Q_IDB
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(9.0000 mm, 38.5000 mm): Footprint LED1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(28.5000 mm, 61.5000 mm): Footprint TVS_RD1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(131.6000 mm, 18.0000 mm): Footprint C_LDI
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(52.0000 mm, 102.0000 mm): Footprint R_K1L
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(27.5000 mm, 122.5000 mm): Footprint D_REX1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(138.0000 mm, 66.0000 mm): Footprint D_W20
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(167.4000 mm, 90.4000 mm): Footprint J_RDR2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(64.0800 mm, 93.5000 mm): Footprint J_WD1B
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(155.0000 mm, 135.0000 mm): Footprint TVS_DOOR2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(114.0000 mm, 21.0000 mm): Footprint F_FL
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(10.6000 mm, 34.5000 mm): Footprint F_INB
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(80.0000 mm, 60.5000 mm): Footprint R_FB
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(23.0000 mm, 77.0000 mm): Footprint C_W11
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(43.5000 mm, 67.2000 mm): Footprint U_W10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(128.5000 mm, 143.8200 mm): Footprint U_DOOR2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(92.5000 mm, 19.5000 mm): Footprint C_AV4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(97.4300 mm, 93.6400 mm): Footprint J_SKT2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(155.0000 mm, 103.0000 mm): Footprint K2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(85.6000 mm, 11.0000 mm): Footprint R_LNK
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(27.5000 mm, 132.7000 mm): Footprint R_DOOR1SH
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(48.5000 mm, 66.0000 mm): Footprint R_WA10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(98.0000 mm, 33.0000 mm): Footprint BZ1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(43.2000 mm, 29.2000 mm): Footprint R_IKA
 
-** Found 1 unconnected pads **
-[unconnected_items]: Missing connection between items
-    Local override; Severity: error
-    @(4.6000 mm, 90.4000 mm): PTH pad 6 [R1BEEP_C] of J_RDR1
-    @(40.4000 mm, 94.1000 mm): Track [R1BEEP_C] on F.Cu, length 0.0750 mm
+** Found 0 unconnected pads **
 
 ** Found 0 Footprint errors **
 
