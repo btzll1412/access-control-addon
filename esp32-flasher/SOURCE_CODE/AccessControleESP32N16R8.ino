@@ -31,7 +31,7 @@
 // ===============================================================
 // VERSION & PSRAM SUPPORT
 // ===============================================================
-#define FIRMWARE_VERSION "3.4.1"
+#define FIRMWARE_VERSION "3.4.2"
 
 // PSRAM Allocator for large JSON documents
 struct PSRAMAllocator {
@@ -230,6 +230,26 @@ volatile bool fireAlarmActive = false;   // debounced state of FIRE_SENSE_PIN
 // ===============================================================
 TaskHandle_t networkTaskHandle = NULL;
 SemaphoreHandle_t logQueueMutex = NULL;
+
+// ---------------------------------------------------------------
+// STATE LOCK (v3.4.2) - the card/door path runs in its own task (accessTask),
+// separate from the web server in loop(). Anything that reads or writes shared
+// state (user DB, schedules, door state, config Strings) holds this lock.
+// RULE: never hold it across network I/O - web replies are sent AFTER the lock
+// is released (see guarded()/reply()), so a dying WiFi link can never stall
+// card processing. Recursive so helpers can nest.
+// ---------------------------------------------------------------
+SemaphoreHandle_t stateMutex = NULL;
+struct StateLock {
+    StateLock()  { if (stateMutex) xSemaphoreTakeRecursive(stateMutex, portMAX_DELAY); }
+    ~StateLock() { if (stateMutex) xSemaphoreGiveRecursive(stateMutex); }
+};
+
+// Work that must happen outside a web handler (handled by other tasks).
+volatile bool announceRequested = false;   // networkTask announces to controller
+volatile unsigned long restartAtMs = 0;    // loop() restarts the board at this time
+volatile unsigned long accessTaskLastRun = 0;  // heartbeat of the access task (status page)
+unsigned long wifiHardResets = 0;              // WiFi radio restarts (status page)
 
 // Push an access log for the Core 0 network task to send (thread-safe).
 void enqueueAccessLog(const AccessLog& log) {
@@ -1272,17 +1292,19 @@ bool announceToController() {
     }
 
     HTTPClient http;  // local instance (see note by WebServer decl)
-    String url = "http://" + config.controllerIP + ":" + String(config.controllerPort) + "/api/board-announce";
-    
-    DynamicJsonDocument doc(512);
-    doc["board_ip"] = WiFi.localIP().toString();
-    doc["mac_address"] = config.macAddress;
-    doc["board_name"] = config.boardName;
-    doc["door1_name"] = doors[0].name;
-    doc["door2_name"] = doors[1].name;
-    
+    String url;
     String payload;
-    serializeJson(doc, payload);
+    {
+        StateLock lock;  // copy shared config only; released before network I/O
+        url = "http://" + config.controllerIP + ":" + String(config.controllerPort) + "/api/board-announce";
+        DynamicJsonDocument doc(512);
+        doc["board_ip"] = WiFi.localIP().toString();
+        doc["mac_address"] = config.macAddress;
+        doc["board_name"] = config.boardName;
+        doc["door1_name"] = doors[0].name;
+        doc["door2_name"] = doors[1].name;
+        serializeJson(doc, payload);
+    }
     
     addLiveLog("📢 Announcing to controller");
     
@@ -1306,14 +1328,16 @@ bool sendHeartbeat() {
     if (config.controllerIP.length() == 0) return false;
 
     HTTPClient http;  // local instance (see note by WebServer decl)
-    String url = "http://" + config.controllerIP + ":" + String(config.controllerPort) + "/api/heartbeat";
-
-    DynamicJsonDocument doc(256);
-    doc["ip_address"] = WiFi.localIP().toString();
-    doc["board_name"] = config.boardName;
-
+    String url;
     String payload;
-    serializeJson(doc, payload);
+    {
+        StateLock lock;  // copy shared config only; released before network I/O
+        url = "http://" + config.controllerIP + ":" + String(config.controllerPort) + "/api/heartbeat";
+        DynamicJsonDocument doc(256);
+        doc["ip_address"] = WiFi.localIP().toString();
+        doc["board_name"] = config.boardName;
+        serializeJson(doc, payload);
+    }
 
     http.begin(url);
     http.addHeader("Content-Type", "application/json");
@@ -1362,24 +1386,26 @@ bool sendAccessLog(const AccessLog& log) {
     if (config.controllerIP.length() == 0) return false;
 
     HTTPClient http;  // local instance (see note by WebServer decl)
-    String url = "http://" + config.controllerIP + ":" + String(config.controllerPort) + "/api/access-log";
+    String url;
+    String payload;
+    {
+        StateLock lock;  // copy shared config only; released before network I/O
+        url = "http://" + config.controllerIP + ":" + String(config.controllerPort) + "/api/access-log";
+        DynamicJsonDocument doc(512);
+        doc["board_ip"] = WiFi.localIP().toString();
+        doc["board_name"] = config.boardName;
+        doc["door_number"] = log.doorNumber;
+        doc["door_name"] = doors[log.doorNumber - 1].name;
+        doc["user_name"] = log.userName;
+        doc["credential"] = log.credential;
+        doc["credential_type"] = log.credentialType;
+        doc["access_granted"] = log.granted;
+        doc["reason"] = log.reason;
+        doc["timestamp"] = log.timestamp;
+        serializeJson(doc, payload);
+    }
 
     http.setConnectTimeout(2000);  // 2 second connection timeout (reduced for non-blocking)
-
-    DynamicJsonDocument doc(512);
-    doc["board_ip"] = WiFi.localIP().toString();
-    doc["board_name"] = config.boardName;
-    doc["door_number"] = log.doorNumber;
-    doc["door_name"] = doors[log.doorNumber - 1].name;
-    doc["user_name"] = log.userName;
-    doc["credential"] = log.credential;
-    doc["credential_type"] = log.credentialType;
-    doc["access_granted"] = log.granted;
-    doc["reason"] = log.reason;
-    doc["timestamp"] = log.timestamp;
-
-    String payload;
-    serializeJson(doc, payload);
 
     http.begin(url);
     http.addHeader("Content-Type", "application/json");
@@ -2150,10 +2176,52 @@ bool checkAuth() {
     return true;
 }
 
+// Web handlers run under the state lock and only BUFFER their response with
+// reply(); guarded() sends it after releasing the lock. The request body is
+// already fully received before a handler runs, so nothing inside the lock
+// touches the network.
+struct PendingReply {
+    bool set = false;
+    int code = 200;
+    String type;
+    String body;
+} pendingReply;
+
+void reply(int code, const char* type, const String& body) {
+    pendingReply.set = true;
+    pendingReply.code = code;
+    pendingReply.type = type;
+    pendingReply.body = body;
+}
+
+std::function<void(void)> guarded(std::function<void(void)> fn, bool needAuth) {
+    return [fn, needAuth]() {
+        if (needAuth && !checkAuth()) return;   // sends 401 - outside the lock
+        pendingReply.set = false;
+        {
+            StateLock lock;
+            fn();
+        }
+        if (pendingReply.set) {
+            server.send(pendingReply.code, pendingReply.type.c_str(), pendingReply.body);
+            pendingReply.body = String();  // free the buffer
+            pendingReply.set = false;
+        }
+    };
+}
+
+std::function<void(void)> guarded(std::function<void(void)> fn) {
+    return guarded(fn, false);
+}
+
+void scheduleRestart(unsigned long delayMs) {
+    restartAtMs = millis() + delayMs;
+    if (restartAtMs == 0) restartAtMs = 1;
+}
+
 void setupWebInterface() {
     // Main page with Live Logs tab
-    server.on("/", HTTP_GET, []() {
-        if (!checkAuth()) return;
+    server.on("/", HTTP_GET, guarded([]() {
         
         String emergencyStatus = getEmergencyStatus();
         String emergencyColor = "#10b981";
@@ -2267,6 +2335,8 @@ void setupWebInterface() {
         html += "<tr><td><b>MAC Address:</b></td><td>" + config.macAddress + "</td></tr>";
         html += "<tr><td><b>Controller IP:</b></td><td>" + (config.controllerIP.length() > 0 ? config.controllerIP : "Not configured") + "</td></tr>";
         html += "<tr><td><b>Users Loaded:</b></td><td>" + String(usersDB.containsKey("users") ? usersDB["users"].size() : 0) + "</td></tr>";
+        html += "<tr><td><b>Access Task:</b></td><td>" + String((millis() - accessTaskLastRun) < 1000 ? "✅ Running (works without network)" : "❌ STALLED") + "</td></tr>";
+        html += "<tr><td><b>WiFi Radio Restarts:</b></td><td>" + String(wifiHardResets) + "</td></tr>";
         html += "<tr><td><b>Queued Logs:</b></td><td>" + String(logQueueSize()) + "/" + String(LOG_QUEUE_MAX) + "</td></tr>";
         html += "<tr><td><b>Emergency Mode:</b></td><td style='color:" + emergencyColor + "'><b>" + emergencyStatus + "</b></td></tr>";
         html += "<tr><td><b>Free Heap:</b></td><td>" + String(ESP.getFreeHeap() / 1024) + " KB</td></tr>";
@@ -2334,8 +2404,8 @@ void setupWebInterface() {
         html += "</div>";
         html += "</body></html>";
         
-        server.send(200, "text/html; charset=utf-8", html);
-    });
+        reply(200, "text/html; charset=utf-8", html);
+    }, true));
     
     // API: Get logs as JSON
     server.on("/api/logs", HTTP_GET, []() {
@@ -2343,18 +2413,19 @@ void setupWebInterface() {
     });
     
     // API: Clear logs
-    server.on("/api/logs/clear", HTTP_POST, []() {
+    server.on("/api/logs/clear", HTTP_POST, guarded([]() {
+        if (liveLogMutex) xSemaphoreTake(liveLogMutex, portMAX_DELAY);
         for (int i = 0; i < LIVE_LOG_BUFFER_SIZE; i++) {
             liveLogBuffer[i] = "";
         }
         liveLogIndex = 0;
+        if (liveLogMutex) xSemaphoreGive(liveLogMutex);
         addLiveLog("🗑️ Logs cleared by user");
-        server.send(200, "application/json", "{\"success\":true}");
-    });
+        reply(200, "application/json", "{\"success\":true}");
+    }));
     
     // Configuration page
-    server.on("/config", HTTP_GET, []() {
-        if (!checkAuth()) return;
+    server.on("/config", HTTP_GET, guarded([]() {
 
         String dhcpChecked = config.useStaticIP ? "" : "checked";
         String staticChecked = config.useStaticIP ? "checked" : "";
@@ -2415,12 +2486,11 @@ void setupWebInterface() {
         html += "<button onclick=\"if(confirm('Reset WiFi settings and restart in AP mode?'))location.href='/reset-wifi'\" style='background:#f44336;margin-top:10px'>Reset WiFi Settings</button>";
         html += "</div></body></html>";
 
-        server.send(200, "text/html; charset=utf-8", html);
-    });
+        reply(200, "text/html; charset=utf-8", html);
+    }, true));
     
     // Save configuration
-    server.on("/save-config", HTTP_POST, []() {
-        if (!checkAuth()) return;
+    server.on("/save-config", HTTP_POST, guarded([]() {
 
         config.boardName = server.arg("boardName");
         config.controllerIP = server.arg("controllerIP");
@@ -2468,23 +2538,20 @@ void setupWebInterface() {
         }
         html += "</body></html>";
 
-        server.send(200, "text/html; charset=utf-8", html);
+        reply(200, "text/html; charset=utf-8", html);
 
         if (config.controllerIP.length() > 0) {
-            delay(1000);
-            announceToController();
+            announceRequested = true;  // networkTask sends it (no network I/O here)
         }
 
-        // Restart if network settings changed
+        // Restart if network settings changed (loop() does it after the reply)
         if (networkChanged) {
-            delay(2000);
-            ESP.restart();
+            scheduleRestart(3000);
         }
-    });
+    }, true));
 
     // Reset WiFi and restart in AP mode
-    server.on("/reset-wifi", HTTP_GET, []() {
-        if (!checkAuth()) return;
+    server.on("/reset-wifi", HTTP_GET, guarded([]() {
 
         String html = "<!DOCTYPE html><html><head><meta charset='utf-8'><meta http-equiv='refresh' content='5;url=http://192.168.4.1'></head>";
         html += "<body style='text-align:center;padding:50px;font-family:Arial'>";
@@ -2493,11 +2560,9 @@ void setupWebInterface() {
         html += "<p>Connect to the AP and go to http://192.168.4.1</p>";
         html += "</body></html>";
 
-        server.send(200, "text/html; charset=utf-8", html);
+        reply(200, "text/html; charset=utf-8", html);
 
-        delay(2000);
-
-        // Clear WiFi credentials
+        // Clear WiFi credentials, then restart once the reply is out
         preferences.begin("access-ctrl", false);
         preferences.putString("wifiSSID", "");
         preferences.putString("wifiPass", "");
@@ -2505,12 +2570,11 @@ void setupWebInterface() {
         preferences.putBool("useStaticIP", false);
         preferences.end();
 
-        ESP.restart();
-    });
+        scheduleRestart(2000);
+    }, true));
 
     // Manual unlock
-    server.on("/unlock", HTTP_GET, []() {
-        if (!checkAuth()) return;
+    server.on("/unlock", HTTP_GET, guarded([]() {
         
         int door = server.arg("door").toInt();
         if (door >= 1 && door <= 2) {
@@ -2518,11 +2582,11 @@ void setupWebInterface() {
         }
         
         server.sendHeader("Location", "/", true);
-        server.send(302, "text/plain", "");
-    });
+        reply(302, "text/plain", "");
+    }, true));
     
     // API: Set controller from controller's side
-    server.on("/api/set-controller", HTTP_POST, []() {
+    server.on("/api/set-controller", HTTP_POST, guarded([]() {
         DynamicJsonDocument doc(256);
         deserializeJson(doc, server.arg("plain"));
         
@@ -2531,14 +2595,13 @@ void setupWebInterface() {
         
         saveConfig();
 
-        server.send(200, "application/json", "{\"success\":true}");
+        reply(200, "application/json", "{\"success\":true}");
 
-        delay(1000);
-        announceToController();
-    });
+        announceRequested = true;  // networkTask sends it (no network I/O here)
+    }));
 
     // API: Update board/door names from controller
-    server.on("/api/set-config", HTTP_POST, []() {
+    server.on("/api/set-config", HTTP_POST, guarded([]() {
         DynamicJsonDocument doc(512);
         deserializeJson(doc, server.arg("plain"));
 
@@ -2573,14 +2636,14 @@ void setupWebInterface() {
 
         if (changed) {
             saveConfig();
-            server.send(200, "application/json", "{\"success\":true,\"message\":\"Configuration updated\"}");
+            reply(200, "application/json", "{\"success\":true,\"message\":\"Configuration updated\"}");
         } else {
-            server.send(200, "application/json", "{\"success\":true,\"message\":\"No changes needed\"}");
+            reply(200, "application/json", "{\"success\":true,\"message\":\"No changes needed\"}");
         }
-    });
+    }));
 
     // API: Sync users database and door schedules
-    server.on("/api/sync", HTTP_POST, []() {
+    server.on("/api/sync", HTTP_POST, guarded([]() {
         String jsonData = server.arg("plain");
 
         addLiveLog("=== SYNC REQUEST RECEIVED ===");
@@ -2600,7 +2663,7 @@ void setupWebInterface() {
 
         if (error) {
             addLiveLog("❌ Failed to parse sync JSON: " + String(error.c_str()));
-            server.send(500, "application/json", "{\"success\":false,\"message\":\"Parse error\"}");
+            reply(500, "application/json", "{\"success\":false,\"message\":\"Parse error\"}");
             return;
         }
         
@@ -2880,7 +2943,7 @@ if (syncDoc.containsKey("user_schedules")) {
 
         if (syncHash == lastSavedSyncHash && LittleFS.exists("/users.json")) {
             addLiveLog("✅ Sync applied (payload unchanged - flash write skipped)");
-            server.send(200, "application/json", "{\"success\":true}");
+            reply(200, "application/json", "{\"success\":true}");
             return;
         }
 
@@ -2892,18 +2955,18 @@ if (syncDoc.containsKey("user_schedules")) {
                 addLiveLog("📝 " + String(usersDB["users"].size()) + " users loaded");
             }
 
-            server.send(200, "application/json", "{\"success\":true}");
+            reply(200, "application/json", "{\"success\":true}");
         } else {
             addLiveLog("❌ Failed to save users database");
-            server.send(500, "application/json", "{\"success\":false,\"message\":\"Failed to save\"}");
+            reply(500, "application/json", "{\"success\":false,\"message\":\"Failed to save\"}");
         }
-    });
+    }));
 
 
         
     
     // Emergency API endpoints
-    server.on("/api/emergency-lock", HTTP_POST, []() {
+    server.on("/api/emergency-lock", HTTP_POST, guarded([]() {
         addLiveLog("🚨 EMERGENCY LOCK ACTIVATED");
         
         config.emergencyMode = "lock";
@@ -2918,10 +2981,10 @@ if (syncDoc.containsKey("user_schedules")) {
         
         beepEmergency();
         
-        server.send(200, "application/json", "{\"success\":true}");
-    });
+        reply(200, "application/json", "{\"success\":true}");
+    }));
     
-    server.on("/api/emergency-unlock", HTTP_POST, []() {
+    server.on("/api/emergency-unlock", HTTP_POST, guarded([]() {
         DynamicJsonDocument doc(256);
         deserializeJson(doc, server.arg("plain"));
         
@@ -2939,10 +3002,10 @@ if (syncDoc.containsKey("user_schedules")) {
         
         beepEmergency();
         
-        server.send(200, "application/json", "{\"success\":true}");
-    });
+        reply(200, "application/json", "{\"success\":true}");
+    }));
     
-    server.on("/api/emergency-reset", HTTP_POST, []() {
+    server.on("/api/emergency-reset", HTTP_POST, guarded([]() {
         addLiveLog("✅ EMERGENCY MODE RESET");
         
         config.emergencyMode = "";
@@ -2952,10 +3015,10 @@ if (syncDoc.containsKey("user_schedules")) {
         
         beep(200);
         
-        server.send(200, "application/json", "{\"success\":true}");
-    });
+        reply(200, "application/json", "{\"success\":true}");
+    }));
     
-    server.on("/api/door-override", HTTP_POST, []() {
+    server.on("/api/door-override", HTTP_POST, guarded([]() {
         DynamicJsonDocument doc(256);
         deserializeJson(doc, server.arg("plain"));
         
@@ -2963,7 +3026,7 @@ if (syncDoc.containsKey("user_schedules")) {
         String override = doc["override"].as<String>();
         
         if (doorNumber < 1 || doorNumber > 2) {
-            server.send(400, "application/json", "{\"success\":false,\"message\":\"Invalid door number\"}");
+            reply(400, "application/json", "{\"success\":false,\"message\":\"Invalid door number\"}");
             return;
         }
         
@@ -2997,12 +3060,11 @@ if (syncDoc.containsKey("user_schedules")) {
             beep(200);
         }
         
-        server.send(200, "application/json", "{\"success\":true}");
-    });
+        reply(200, "application/json", "{\"success\":true}");
+    }));
 
     // ===== OTA UPDATE PAGE =====
-    server.on("/update", HTTP_GET, []() {
-        if (!checkAuth()) return;
+    server.on("/update", HTTP_GET, guarded([]() {
         
         String html = "<!DOCTYPE html><html><head><meta charset='utf-8'>";
         html += "<meta name='viewport' content='width=device-width, initial-scale=1'>";
@@ -3126,8 +3188,8 @@ if (syncDoc.containsKey("user_schedules")) {
         
         html += "</body></html>";
         
-        server.send(200, "text/html; charset=utf-8", html);
-    });
+        reply(200, "text/html; charset=utf-8", html);
+    }, true));
     
     // ===== OTA UPDATE HANDLER (receives the firmware) =====
     server.on("/update", HTTP_POST, []() {
@@ -3176,13 +3238,11 @@ if (syncDoc.containsKey("user_schedules")) {
     });
     
     // Restart
-    server.on("/restart", HTTP_GET, []() {
-        if (!checkAuth()) return;
+    server.on("/restart", HTTP_GET, guarded([]() {
         
-        server.send(200, "text/html; charset=utf-8", "<html><body><h1>Restarting...</h1></body></html>");
-        delay(1000);
-        ESP.restart();
-    });
+        reply(200, "text/html; charset=utf-8", "<html><body><h1>Restarting...</h1></body></html>");
+        scheduleRestart(1000);
+    }, true));
     
     server.begin();
     addLiveLog("🌐 Web interface started at http://" + WiFi.localIP().toString());
@@ -3241,6 +3301,7 @@ void setup() {
     // Create the live-log mutex before anything logs (networkTask, which shares
     // the buffer, is not started until the very end of setup()).
     liveLogMutex = xSemaphoreCreateMutex();
+    stateMutex = xSemaphoreCreateRecursiveMutex();
 
     Serial.println("\n\n=======================================================");
     Serial.println("🔐 ACCESS CONTROL SYSTEM - ESP32 FIRMWARE v3.2");
@@ -3388,11 +3449,88 @@ WiFi.mode(WIFI_STA);
     );
     addLiveLog("🌐 Network task started on Core 0");
 
+    // ✅ Start the access task (cards/REX/fire/locks/schedules). Pinned to Core 1
+    // at a higher priority than loop() (web server), so the doors are serviced
+    // first and are never held up by web or network traffic.
+    xTaskCreatePinnedToCore(
+        accessTask,
+        "accessTask",
+        16384,                // validateAccess + String-heavy logging
+        NULL,
+        3,                    // above loopTask (1) and networkTask (1)
+        &accessTaskHandle,
+        1                     // Core 1
+    );
+    addLiveLog("🚪 Access task started on Core 1 (independent of network)");
+
     addLiveLog("=======================================================");
     addLiveLog("✅ System ready!");
     addLiveLog("=======================================================");
 
     beepSuccess();
+}
+
+// ===============================================================
+// WIFI RECOVERY (v3.4.2) - runs on the Core 0 network task only.
+// A plain WiFi.begin() retry is not always enough: the WiFi driver can end up
+// in a state where it never re-associates, or reports "connected" on a link
+// that passes no traffic. These helpers escalate:
+//   1. every 10s:  WiFi.begin() retry (as before)
+//   2. every 5min: full WiFi radio restart (off -> on -> begin)
+//   3. after 60min with WiFi still down: reboot, but ONLY when it is safe
+//      (no unsent logs, both doors locked, no emergency mode, no swipe in
+//      progress). The board works offline either way; this only restores the
+//      controller link.
+// ===============================================================
+#define WIFI_HARD_RESET_INTERVAL_MS   300000UL    // 5 min
+#define CONTROLLER_STALE_MS           300000UL    // 5 min without a heartbeat reply
+#define WIFI_DOWN_REBOOT_MS           3600000UL   // 60 min
+
+void hardResetWiFi(const String& why) {
+    addLiveLog("🛠️ WiFi radio restart: " + why);
+    wifiHardResets++;
+
+    if (apFallbackMode) {
+        stopAPFallbackMode();  // re-entered automatically if WiFi stays down
+    }
+
+    String ssid, pass, ipS, gwS, snS, dnsS;
+    bool useStatic;
+    {
+        StateLock lock;
+        ssid = config.wifiSSID;   pass = config.wifiPassword;
+        useStatic = config.useStaticIP && config.staticIP.length() > 0;
+        ipS = config.staticIP;    gwS = config.gateway;
+        snS = config.subnet;      dnsS = config.dns;
+    }
+
+    WiFi.disconnect(true);
+    WiFi.mode(WIFI_OFF);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+    WiFi.mode(WIFI_STA);
+
+    if (useStatic) {
+        IPAddress ip, gw, sn, dns;
+        if (ip.fromString(ipS) && gw.fromString(gwS) && sn.fromString(snS) && dns.fromString(dnsS)) {
+            WiFi.config(ip, gw, sn, dns);
+        }
+    }
+    WiFi.begin(ssid.c_str(), pass.c_str());
+}
+
+// True when a reboot cannot interrupt anything: nothing waiting to be sent,
+// both doors locked, no emergency state, no card/keypad entry in progress.
+bool safeToReboot() {
+    if (logQueueSize() > 0) return false;
+    StateLock lock;
+    if (config.emergencyMode != "") return false;
+    for (int i = 0; i < 2; i++) {
+        if (doors[i].isUnlocked || doors[i].scheduledUnlock) return false;
+        if (doors[i].emergencyOverride != "") return false;
+        if (doors[i].wiegand.bitCount > 0) return false;
+    }
+    if (keypadBuffer.length() > 0) return false;
+    return true;
 }
 
 // ===============================================================
@@ -3409,6 +3547,10 @@ void networkTask(void* param) {
     unsigned long lastWiFiCheckN = 0;
     unsigned long lastHeartbeatN = 0;
     unsigned long lastLogRetryN = 0;
+    unsigned long wifiDownSinceN = 0;          // 0 = WiFi is up
+    unsigned long lastHardResetN = millis();
+    unsigned long lastControllerOkN = millis();
+    unsigned long staleResetIntervalN = CONTROLLER_STALE_MS;
 
     for (;;) {
         esp_task_wdt_reset();
@@ -3419,7 +3561,24 @@ void networkTask(void* param) {
             lastWiFiCheckN = now;
 
             if (WiFi.status() != WL_CONNECTED) {
+                if (wifiDownSinceN == 0) wifiDownSinceN = now ? now : 1;
+                lastControllerOkN = now;  // controller silence only counts while WiFi is up
                 wifiReconnectAttempts++;
+
+                // Escalation 3: WiFi down for an hour - reboot when safe.
+                if (now - wifiDownSinceN >= WIFI_DOWN_REBOOT_MS && safeToReboot()) {
+                    addLiveLog("🔄 WiFi down for " + String((now - wifiDownSinceN) / 60000) +
+                               " min - rebooting to recover the WiFi driver (doors idle, no pending logs)");
+                    vTaskDelay(pdMS_TO_TICKS(500));
+                    ESP.restart();
+                }
+
+                // Escalation 2: full radio restart every 5 min while down.
+                if (now - lastHardResetN >= WIFI_HARD_RESET_INTERVAL_MS) {
+                    lastHardResetN = now;
+                    hardResetWiFi("WiFi down for " + String((now - wifiDownSinceN) / 1000) + "s");
+                    continue;  // skip the plain retry this round
+                }
 
                 if (wifiReconnectAttempts <= 3) {
                     addLiveLog("🔄 WiFi reconnecting... (attempt " + String(wifiReconnectAttempts) + ")");
@@ -3437,6 +3596,21 @@ void networkTask(void* param) {
                     startAPFallbackMode();
                 }
             } else {
+                wifiDownSinceN = 0;
+
+                // Stale link: WiFi says connected but the controller has not
+                // answered for a while. Restart the radio, backing off (5, 10,
+                // 20, 30 min) in case the controller itself is just offline.
+                if (config.controllerIP.length() > 0 &&
+                    now - lastControllerOkN >= staleResetIntervalN &&
+                    now - lastHardResetN >= staleResetIntervalN) {
+                    lastHardResetN = now;
+                    hardResetWiFi("WiFi connected but controller silent for " +
+                                  String((now - lastControllerOkN) / 1000) + "s");
+                    staleResetIntervalN = min(staleResetIntervalN * 2, 1800000UL);
+                    continue;
+                }
+
                 if (wifiReconnectAttempts > 0) {
                     addLiveLog("✅ WiFi reconnected! IP: " + WiFi.localIP().toString());
                     wifiReconnectAttempts = 0;
@@ -3459,9 +3633,17 @@ void networkTask(void* param) {
             lastHeartbeatN = now;
             if (WiFi.status() == WL_CONNECTED) {
                 if (sendHeartbeat()) {
+                    lastControllerOkN = millis();
+                    staleResetIntervalN = CONTROLLER_STALE_MS;
                     sendQueuedLogs();  // controller online - flush any queued logs
                 }
             }
+        }
+
+        // --- Announce requested by a web handler (config changed) ---
+        if (announceRequested && WiFi.status() == WL_CONNECTED) {
+            announceRequested = false;
+            announceToController();
         }
 
         // --- Retry queued logs (every 5s) ---
@@ -3477,96 +3659,123 @@ void networkTask(void* param) {
 }
 
 // ===============================================================
-// MAIN LOOP (Core 1) - time-critical access path + web + door control.
-// No outbound network I/O here (that's networkTask on Core 0).
+// ACCESS TASK (Core 1, priority above loop) - v3.4.2
+// Cards, keypad, REX, fire loop, lock timing and schedules. It never touches
+// the network, so the doors keep working whatever WiFi or the controller does.
+// Before 3.4.2 this ran inside loop() next to server.handleClient(); on a weak
+// WiFi link each web request could stall the loop for many seconds (but never
+// long enough to trip the watchdog), so card swipes were missed until reboot.
 // ===============================================================
-void loop() {
-    unsigned long now = millis();
-    unsigned long loopStart = now;
+TaskHandle_t accessTaskHandle = NULL;
 
-    // Feed the watchdog once per iteration. If the access path ever wedges,
-    // this stops getting fed and the chip auto-resets after WDT_TIMEOUT_SECONDS.
-    esp_task_wdt_reset();
+void accessTask(void* param) {
+    esp_task_wdt_add(NULL);  // if this path ever wedges, the chip resets
 
-    // ----- Loop timing diagnostics -----
-    static unsigned long lastLoopHealthCheck = 0;
     static unsigned long loopCount = 0;
     static unsigned long slowLoopCount = 0;
+    static unsigned long lastLoopHealthCheck = 0;
 
-    loopCount++;
-    if (now - lastLoopHealthCheck >= 30000) {
-        float avgLoopTime = 30000.0 / loopCount;
-        addLiveLog("📊 Loop health: " + String(loopCount) + " iterations in 30s (avg " +
-                   String(avgLoopTime, 1) + "ms, " + String(slowLoopCount) + " slow)");
-        loopCount = 0;
-        slowLoopCount = 0;
-        lastLoopHealthCheck = now;
+    for (;;) {
+        esp_task_wdt_reset();
+        unsigned long now = millis();
+        unsigned long loopStart = now;
+        accessTaskLastRun = now;
+
+        {
+            StateLock lock;  // short: no network I/O happens under this lock
+
+            loopCount++;
+            if (now - lastLoopHealthCheck >= 300000) {  // every 5 min
+                addLiveLog("📊 Access task health: " + String(loopCount) + " cycles in " +
+                           String((now - lastLoopHealthCheck) / 1000) + "s, " +
+                           String(slowLoopCount) + " slow");
+                loopCount = 0;
+                slowLoopCount = 0;
+                lastLoopHealthCheck = now;
+            }
+
+        // ----- Time-critical door control -----
+        checkWiegandData();
+        checkDoorLocks();
+        checkReaderFeedback();
+        checkOnboardFeedback();
+
+        if (now - lastEmergencyCheck >= 1000) {
+            lastEmergencyCheck = now;
+            checkEmergencyAutoReset();
+        }
+
+        // Time-trust guard: verify the wall clock against uptime every 10s.
+        static unsigned long lastTimeTrustCheck = 0;
+        if (now - lastTimeTrustCheck >= 10000) {
+            lastTimeTrustCheck = now;
+            updateTimeTrust();
+        }
+
+        if (now - lastScheduleCheck >= SCHEDULE_CHECK_INTERVAL) {
+            lastScheduleCheck = now;
+            if (config.emergencyMode == "") {
+                updateDoorModesFromSchedule();
+            }
+        }
+
+        // REX buttons - non-blocking debounce
+        // A press must read LOW continuously for REX_DEBOUNCE_MS, so a noise spike
+        // on a long REX cable cannot unlock the door.
+        static unsigned long lastRexPress[2] = {0, 0};
+        static unsigned long rexLowSince[2] = {0, 0};
+        for (int r = 0; r < 2; r++) {
+            if (digitalRead(doors[r].rexPin) != LOW) {
+                rexLowSince[r] = 0;
+                continue;
+            }
+            if (rexLowSince[r] == 0) rexLowSince[r] = now;
+            if (now - rexLowSince[r] >= REX_DEBOUNCE_MS && (now - lastRexPress[r] > 1000)) {
+                lastRexPress[r] = now;
+                addLiveLog("🚪 REX button pressed - Door " + String(r + 1));
+                unlockDoor(r + 1);
+            }
+        }
+
+        // Fire loop sense - report state changes once stable for FIRE_DEBOUNCE_MS
+        static bool fireRaw = false;
+        static unsigned long fireRawSince = 0;
+        bool fireNow = digitalRead(FIRE_SENSE_PIN) == HIGH;
+        if (fireNow != fireRaw) {
+            fireRaw = fireNow;
+            fireRawSince = now;
+        } else if (fireRaw != fireAlarmActive && now - fireRawSince >= FIRE_DEBOUNCE_MS) {
+            fireAlarmActive = fireRaw;
+            logFireEvent(fireAlarmActive);
+        }
+        }
+
+        unsigned long loopDuration = millis() - loopStart;
+        if (loopDuration > 100) {
+            slowLoopCount++;
+            if (loopDuration > 500) {
+                addLiveLog("⚠️ SLOW ACCESS CYCLE: " + String(loopDuration) + "ms");
+            }
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(2));
     }
+}
 
-    // ----- Time-critical + web + door control -----
+// ===============================================================
+// MAIN LOOP (Core 1, lowest priority) - web server only.
+// Handlers run under the state lock but send their replies after releasing
+// it, so a stalled client connection only delays the web page, never a door.
+// ===============================================================
+void loop() {
+    esp_task_wdt_reset();
     server.handleClient();
-    checkWiegandData();
-    checkDoorLocks();
-    checkReaderFeedback();
-    checkOnboardFeedback();
 
-    if (now - lastEmergencyCheck >= 1000) {
-        lastEmergencyCheck = now;
-        checkEmergencyAutoReset();
+    if (restartAtMs != 0 && (long)(millis() - restartAtMs) >= 0) {
+        addLiveLog("🔄 Restarting (requested via web)");
+        delay(200);
+        ESP.restart();
     }
 
-    // Time-trust guard: verify the wall clock against uptime every 10s.
-    static unsigned long lastTimeTrustCheck = 0;
-    if (now - lastTimeTrustCheck >= 10000) {
-        lastTimeTrustCheck = now;
-        updateTimeTrust();
-    }
-
-    if (now - lastScheduleCheck >= SCHEDULE_CHECK_INTERVAL) {
-        lastScheduleCheck = now;
-        if (config.emergencyMode == "") {
-            updateDoorModesFromSchedule();
-        }
-    }
-
-    // REX buttons - non-blocking debounce
-    // A press must read LOW continuously for REX_DEBOUNCE_MS, so a noise spike
-    // on a long REX cable cannot unlock the door.
-    static unsigned long lastRexPress[2] = {0, 0};
-    static unsigned long rexLowSince[2] = {0, 0};
-    for (int r = 0; r < 2; r++) {
-        if (digitalRead(doors[r].rexPin) != LOW) {
-            rexLowSince[r] = 0;
-            continue;
-        }
-        if (rexLowSince[r] == 0) rexLowSince[r] = now;
-        if (now - rexLowSince[r] >= REX_DEBOUNCE_MS && (now - lastRexPress[r] > 1000)) {
-            lastRexPress[r] = now;
-            addLiveLog("🚪 REX button pressed - Door " + String(r + 1));
-            unlockDoor(r + 1);
-        }
-    }
-
-    // Fire loop sense - report state changes once stable for FIRE_DEBOUNCE_MS
-    static bool fireRaw = false;
-    static unsigned long fireRawSince = 0;
-    bool fireNow = digitalRead(FIRE_SENSE_PIN) == HIGH;
-    if (fireNow != fireRaw) {
-        fireRaw = fireNow;
-        fireRawSince = now;
-    } else if (fireRaw != fireAlarmActive && now - fireRawSince >= FIRE_DEBOUNCE_MS) {
-        fireAlarmActive = fireRaw;
-        logFireEvent(fireAlarmActive);
-    }
-
-    // ----- Slow loop detection -----
-    unsigned long loopDuration = millis() - loopStart;
-    if (loopDuration > 100) {
-        slowLoopCount++;
-        if (loopDuration > 500) {
-            addLiveLog("⚠️ SLOW LOOP: " + String(loopDuration) + "ms - card reads may be delayed!");
-        }
-    }
-
-    delay(2);  // small yield; network I/O now runs on Core 0
+    delay(2);
 }
