@@ -248,6 +248,7 @@ struct StateLock {
 // Work that must happen outside a web handler (handled by other tasks).
 volatile bool announceRequested = false;   // networkTask announces to controller
 volatile unsigned long restartAtMs = 0;    // loop() restarts the board at this time
+TaskHandle_t accessTaskHandle = NULL;
 volatile unsigned long accessTaskLastRun = 0;  // heartbeat of the access task (status page)
 unsigned long wifiHardResets = 0;              // WiFi radio restarts (status page)
 
@@ -3666,7 +3667,6 @@ void networkTask(void* param) {
 // WiFi link each web request could stall the loop for many seconds (but never
 // long enough to trip the watchdog), so card swipes were missed until reboot.
 // ===============================================================
-TaskHandle_t accessTaskHandle = NULL;
 
 void accessTask(void* param) {
     esp_task_wdt_add(NULL);  // if this path ever wedges, the chip resets
